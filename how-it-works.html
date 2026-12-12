@@ -90,8 +90,126 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .card{padding:14px!important}
  footer{padding:18px 0 28px!important;font-size:12.5px}
 }
+
+/* ===== MugentClank Design System v1 (2026-12-12) — one token set, all pages ===== */
+:root{
+ --bg:#060913;--bg2:#0a0f1e;--panel:#0b1120;--card:#0d1326;--card2:#111a33;
+ --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+ --text:#f2f5ff;--muted:#9aa6c2;--muted2:#6f7b98;
+ --blue:#0052ff;--blue2:#2f6bff;--blue-soft:rgba(0,82,255,.14);
+ --green:#22c55e;--green-t:#4ade80;--amber:#f59e0b;--amber-t:#fbbf24;--red-t:#fb7185;
+ --r-sm:10px;--r-md:14px;--r-lg:18px;--r-pill:999px;
+ --shadow:0 16px 40px rgba(0,0,0,.32);--shadow-sm:0 6px 18px rgba(0,0,0,.24);
+ --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+ --maxw:1120px;--pad:24px;
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{background:radial-gradient(1000px 480px at 50% -180px,rgba(0,82,255,.14),transparent 65%),var(--bg)!important;
+ color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:rgba(0,82,255,.45);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+a{transition:color .15s ease,background-color .15s ease,border-color .15s ease}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:6px}
+button,input,select{font-family:inherit}
+input:focus,select:focus{border-color:var(--blue2)!important;box-shadow:0 0 0 3px rgba(0,82,255,.22)}
+.wrap{max-width:var(--maxw)!important;padding-left:var(--pad)!important;padding-right:var(--pad)!important}
+/* --- nav: one component everywhere --- */
+header{position:sticky;top:0;z-index:50;background:rgba(6,9,19,.86)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+ border-bottom:1px solid var(--line)!important}
+.logo{display:inline-flex!important;align-items:center;gap:10px;font-weight:900;font-size:18px!important;
+ letter-spacing:-.02em;color:var(--text)!important;white-space:nowrap}
+.logo>span{color:var(--blue2)}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue2),var(--blue));
+ display:grid;place-items:center;font-size:16px;font-weight:900;color:#fff;flex:none;
+ box-shadow:0 6px 16px rgba(0,82,255,.35)}
+header nav a,.nav-links a{font-size:13.5px!important;font-weight:600;color:var(--muted)!important;
+ padding:8px 12px!important;border-radius:var(--r-pill);min-height:38px!important;
+ display:inline-flex;align-items:center;white-space:nowrap}
+header nav a:hover,.nav-links a:hover{color:#fff!important;background:rgba(255,255,255,.06)}
+header nav a.active{color:#fff!important;background:rgba(0,82,255,.30)}
+.backbtn{border:1px solid rgba(47,107,255,.45)!important;background:var(--blue-soft)!important;
+ color:#dbe7ff!important;font-weight:700!important}
+.backbtn:hover{background:rgba(0,82,255,.26)!important;color:#fff!important}
+/* --- type scale --- */
+h1{letter-spacing:-.035em;line-height:1.04;font-weight:900}
+h2{letter-spacing:-.025em;line-height:1.12;font-weight:800}
+h3{letter-spacing:-.01em}
+.label,.card h3,th,.thead,.meta span,.nums span,.stat span{text-transform:uppercase;letter-spacing:.09em}
+.mono,td.addr,.rank,td.rank{font-family:var(--mono)}
+b,strong{font-variant-numeric:tabular-nums}
+/* --- surfaces --- */
+.card,.table-card,.profile,.step,.feature,.launch,.tok{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--card)!important;
+ border:1px solid var(--line)!important;border-radius:var(--r-lg)!important;box-shadow:var(--shadow-sm)}
+.tok,.launch,.feature{transition:border-color .15s ease,transform .15s ease}
+.tok:hover,.launch:hover,.feature:hover{border-color:rgba(47,107,255,.55)!important;transform:translateY(-1px)}
+.chip{border:1px solid rgba(47,107,255,.45)!important;background:var(--blue-soft)!important;color:#bcd0ff!important;
+ border-radius:var(--r-pill);font-size:12px;font-weight:700;padding:6px 11px}
+/* --- status pills + score bars: identical everywhere --- */
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:var(--r-pill);padding:4px 10px;
+ font-size:11.5px;font-weight:800;white-space:nowrap;border:1px solid var(--line2);line-height:1.35}
+.pill.trusted,.pill.good{background:rgba(34,197,94,.14)!important;color:var(--green-t)!important;border-color:rgba(34,197,94,.38)!important}
+.pill.builder{background:rgba(0,82,255,.16)!important;color:#7aa2ff!important;border-color:rgba(0,82,255,.42)!important}
+.pill.risky,.pill.warn{background:rgba(245,158,11,.13)!important;color:var(--amber-t)!important;border-color:rgba(245,158,11,.38)!important}
+.bar,.scorebar,.mini{height:6px!important;background:rgba(255,255,255,.08)!important;border-radius:var(--r-pill);overflow:hidden}
+.bar i,.scorebar i,.mini i{display:block;height:100%;border-radius:var(--r-pill);
+ background:linear-gradient(90deg,var(--blue),#38bdf8)!important}
+/* --- tables --- */
+table{font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:57px;z-index:5;background:var(--panel)!important;color:var(--muted2)!important;
+ font-size:11px;font-weight:800;padding:12px 8px;border-bottom:1px solid var(--line)!important}
+tbody td{border-bottom:1px solid rgba(255,255,255,.05)!important}
+tbody tr{transition:background-color .12s ease}
+tbody tr:hover{background:rgba(255,255,255,.025)!important}
+td.creator a{color:var(--text)!important;font-weight:700}
+td.creator a:hover{color:var(--blue2)!important}
+/* --- controls --- */
+.search input,.controls select{border-radius:var(--r-md)!important;border:1px solid var(--line2)!important;
+ background:var(--card2)!important;color:var(--text)!important}
+.search button,.addr-search button,.showall{border-radius:var(--r-md);transition:background-color .15s ease,transform .1s ease}
+.search button:active,.addr-search button:active,.showall:active{transform:scale(.98)}
+.showall{border-radius:var(--r-pill)}
+/* --- skeleton --- */
+.skel{background:rgba(255,255,255,.055)!important;border-radius:var(--r-sm)}
+/* --- footer: identical everywhere --- */
+footer{border-top:1px solid var(--line)!important;color:var(--muted2)!important;font-size:13px!important;line-height:1.7}
+footer a{color:var(--muted)}
+footer a:hover{color:#fff}
+/* --- inner pages rhythm --- */
+.card{padding:20px}
+.err{border-radius:var(--r-md)}
+/* --- home hero balance --- */
+.hero{padding:48px 0 24px}
+.hero-grid{grid-template-columns:1.08fr .92fr;gap:32px;align-items:center}
+section{padding:48px 0}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;gap:20px}
+ thead th{position:static}
+}
+@media(max-width:640px){
+ :root{--pad:16px}
+ body{font-size:14px}
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ header nav a,.nav-links a{font-size:13px!important;padding:7px 10px!important;min-height:36px!important}
+ .logo{font-size:16.5px!important}.logo-mark{width:27px;height:27px;font-size:14px;border-radius:8px}
+ h1{font-size:31px!important;line-height:1.06!important}
+ h2{font-size:23px!important}
+ .hero{padding:20px 0 12px!important}
+ section{padding:28px 0!important}
+ .card{padding:16px!important;border-radius:16px!important}
+ footer{font-size:12.5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
 </style></head><body><div class="wrap">
-<header><a class="logo" href="./">Mugent<span>Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works" class=active>How it works</a></nav></header>
+<header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works" class=active>How it works</a></nav></header>
 <h1>Reputation, <span>made legible.</span></h1>
 <p class="sub">Four steps turn public launch history into context the community can actually use — and the exact formula behind the Trust Score.</p>
 
