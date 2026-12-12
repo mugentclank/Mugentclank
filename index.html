@@ -154,6 +154,51 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted2);
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.steps,.features,.latest-grid{grid-template-columns:1fr 1fr}.thead{display:none}.row{grid-template-columns:36px 1fr auto;grid-template-areas:"rank creator status" "rank score score" "rank meta meta";row-gap:8px;padding:16px}.rank{grid-area:rank}.creator{grid-area:creator}.scorecell{grid-area:score}.launches{grid-area:meta}.vol{display:none}.mcap{grid-area:meta;justify-self:end}.holders{grid-area:meta;justify-self:center}.statuscell{grid-area:status}.addr-col{display:none}}
 @media(max-width:560px){.steps,.features,.latest-grid{grid-template-columns:1fr}.nav-links a:not(.btn){display:none}header .nav-links a.xlink{display:inline-flex}.hero{padding-top:40px}.meta-grid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* --- home polish 2026-12-12: compact hero, address search, mobile cards --- */
+.hero{padding:34px 0 20px}
+h1{font-size:clamp(34px,5.5vw,54px);margin:14px 0 10px}
+.lead{font-size:clamp(15.5px,2vw,18px);line-height:1.55}
+.hero-actions{margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:24px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);overflow:hidden;max-width:620px}
+.stat{padding:14px 16px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{font-size:21px}
+.stat span{font-size:12px}
+.profile{padding:18px}
+.avatar{width:44px;height:44px;border-radius:13px;font-size:18px}
+.handle{font-size:18px;margin-top:10px}
+.score{font-size:34px}
+.score-row{margin-top:16px;padding-top:14px}
+.meta-grid{margin-top:12px}
+.meta{padding:11px 12px}
+.quote{margin-top:12px}
+.caveat{margin-top:18px;padding:14px 16px}
+section{padding:38px 0}
+.addr-search{margin-top:20px;max-width:620px}
+.addr-search .box{display:flex;gap:8px;background:var(--card);border:1px solid rgba(47,107,255,.55);border-radius:16px;padding:6px;box-shadow:0 12px 34px rgba(0,82,255,.18)}
+.addr-search input{flex:1;min-width:0;min-height:52px;border:0;background:transparent;color:#fff;padding:0 14px;font-size:16px;outline:none;font-family:inherit}
+.addr-search input::placeholder{color:var(--muted2)}
+.addr-search button{min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;font-size:15px;cursor:pointer;flex:none}
+.addr-search button:hover{background:#1a63ff}
+.addr-err{display:none;margin-top:10px;color:#fbbf24;font-size:13.5px;font-weight:600}
+.addr-hint{margin-top:10px;color:var(--muted2);font-size:13px}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a:hover{color:#fff}
+@media(max-width:900px){
+  .table-card{background:transparent;border:0;border-radius:0;overflow:visible}
+  #rows{display:grid;gap:12px}
+  .row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;grid-template-columns:34px 1fr auto;grid-template-areas:"rank creator status" "rank score score" "rank vol mcap";row-gap:10px}
+  .row:last-child{border-bottom:1px solid var(--line)}
+  .launches,.holders,.addr-col{display:none}
+  .vol{grid-area:vol;display:block;color:var(--muted)}
+  .mcap{grid-area:mcap;justify-self:end;color:var(--muted)}
+  .vol::before{content:"Vol 24h ";color:var(--muted2);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .mcap::before{content:"Best mcap ";color:var(--muted2);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .detail{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:-4px}
+  .loading,.errbox,.empty{background:var(--card);border:1px solid var(--line);border-radius:16px}
+}
+@media(max-width:560px){.hero{padding-top:24px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:12px 10px}.stat b{font-size:17px}.addr-search button{padding:0 16px}}
 </style>
 </head>
 <body>
@@ -166,7 +211,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted2);
       <span class="eyebrow"><i></i> Reputation, backed by onchain data · Base</span>
       <h1>Trust, Scored<br>on <em>Base</em></h1>
       <p class="lead">The onchain reputation layer for Clanker creators on Base. See who's building for real — and who's just launching.</p>
-      <div class="hero-actions"><a class="primary" href="#leaderboard">Explore leaderboard →</a><a class="secondary" href="#methodology">Read methodology</a></div>
+      <form class="addr-search" id="addrForm" autocomplete="off"><div class="box"><input id="addrInput" type="text" inputmode="text" spellcheck="false" placeholder="Paste a creator or token address…" aria-label="Paste a creator or token address"><button type="submit">Analyze</button></div><div class="addr-err" id="addrErr">That doesn't look like a Base address — paste a 0x address (42 characters).</div><div class="addr-hint">Check any Clanker creator or token: deploy history + Trust Score. No login.</div></form>
+      <div class="hero-actions"><a class="primary" href="leaderboard">Explore leaderboard →</a><a class="secondary" href="how-it-works">How it works</a></div>
       <div class="stats"><div class="stat"><b id="statCreators">…</b><span>Creators indexed (live window)</span></div><div class="stat"><b id="statTop">…</b><span>Top Trust Score</span></div><div class="stat"><b id="statScanned">…</b><span>Recent launches scanned</span></div></div>
       <p style="margin-top:22px;color:var(--muted2);font-size:13.5px">Built by <b style="color:#fff">MugentClank</b> for the Clanker community on Base.</p>
     </div>
@@ -205,7 +251,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted2);
   <div class="latest-grid" id="latestGrid"></div>
 </div></section>
 
-<section id="methodology"><div class="wrap">
+<section id="how-it-works"><div class="wrap">
   <div class="label" style="color:var(--blue2)">A clearer signal</div><h2>Reputation, made legible.</h2><p class="muted" style="max-width:620px;margin:0">Four steps turn public launch history into context the community can actually use.</p>
   <div class="steps">
     <article class="step"><div class="step-num">01</div><h3>Track every Clanker launch</h3><p>We scan the most recent launches (up to 500) from Clanker's public API feed on Base, refreshed continuously.</p></article>
@@ -228,7 +274,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted2);
   <div class="cta" style="margin-top:28px"><h2>Every launch tells a story.</h2><p>Check the track record before you ape in. Reputation is public — MugentClank just makes it readable.</p><a href="leaderboard">Open the leaderboard →</a></div>
 </div></section>
 </main>
-<footer><div class="wrap foot"><div>© 2026 MugentClank · Built for the Clanker community on Base</div><div><a href="https://x.com/mugentclank" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Follow us on X: @mugentclank</a> · Trust, Scored on Base</div></div></footer>
+<footer><div class="wrap"><div class="foot"><div><b style="color:#fff">MugentClank</b> · Trust, Scored on Base<br><span>© 2026 MugentClank · Built for the Clanker community on Base</span></div><nav class="foot-links"><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a><a href="https://x.com/mugentclank" target="_blank" rel="noopener">𝕏 @mugentclank</a></nav></div><p style="margin:16px 0 0;line-height:1.6">Not financial advice. Trust Score is a reputation signal, not a safety guarantee — always verify contracts yourself before trading.</p></div></footer>
 
 <script>
 var API_URL = "https://raspy-term-16e0.mugentclank.workers.dev/api/leaderboard";
@@ -258,6 +304,13 @@ function applyView(list){
   out.sort(function(a,b){ return ((b[k]||0)-(a[k]||0)) || (b.score-a.score); });
   return out;
 }
+function rowTap(i, addr){
+  if(window.matchMedia && window.matchMedia('(max-width:900px)').matches && /^0x[0-9a-fA-F]{40}$/.test(addr || '')){
+    location.href = 'analyze?address=' + addr;
+    return;
+  }
+  toggleDetail(i);
+}
 function toggleDetail(i){
   var el = document.getElementById('d'+i);
   if(el) el.classList.toggle('open');
@@ -277,7 +330,7 @@ function render(list){
     var nameHtml = c.bestToken ? '<a href="https://www.clanker.world/clanker/'+esc(c.bestToken)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+esc(name)+'</a>' : esc(name);
     var small = c.bestSymbol ? esc(shortAddr(c.address))+' · best: $'+esc(c.bestSymbol) : esc(shortAddr(c.address));
     var creatorHtml = '<div class="creator">'+nameHtml+'<small>'+small+'</small></div>';
-    return '<div class="row" onclick="toggleDetail('+i+')"><div class="rank">'+String(i+1).padStart(2,'0')+'</div>'+creatorHtml+'<div class="addr-col" style="font-family:JetBrains Mono,monospace;font-size:13px;color:var(--muted)">'+esc(shortAddr(c.address))+'</div><div class="scorecell"><b>'+c.score+'</b><div class="mini"><i style="width:'+c.score+'%"></i></div><span style="color:var(--muted2);font-size:12px">/100</span></div><div class="launches" style="color:var(--muted)">'+launch+'</div><div class="vol" style="color:var(--muted)">'+(c.volText || fmtMoney(c.vol24h))+'</div><div class="mcap" style="color:var(--muted)">'+(c.bestMcap ? fmtMoney(c.bestMcap) : '—')+'</div><div class="holders" style="color:var(--muted)">'+(c.holders ? Number(c.holders).toLocaleString('en-US') : '—')+'</div><div class="statuscell">'+pill(c.status)+'</div></div>'+detailHtml(c, i);
+    return '<div class="row" onclick="rowTap('+i+',\''+esc(c.address)+'\')"><div class="rank">'+String(i+1).padStart(2,'0')+'</div>'+creatorHtml+'<div class="addr-col" style="font-family:JetBrains Mono,monospace;font-size:13px;color:var(--muted)">'+esc(shortAddr(c.address))+'</div><div class="scorecell"><b>'+c.score+'</b><div class="mini"><i style="width:'+c.score+'%"></i></div><span style="color:var(--muted2);font-size:12px">/100</span></div><div class="launches" style="color:var(--muted)">'+launch+'</div><div class="vol" style="color:var(--muted)">'+(c.volText || fmtMoney(c.vol24h))+'</div><div class="mcap" style="color:var(--muted)">'+(c.bestMcap ? fmtMoney(c.bestMcap) : '—')+'</div><div class="holders" style="color:var(--muted)">'+(c.holders ? Number(c.holders).toLocaleString('en-US') : '—')+'</div><div class="statuscell">'+pill(c.status)+'</div></div>'+detailHtml(c, i);
   }).join('');
   emptyEl.style.display = list.length ? 'none' : 'block';
 }
@@ -391,6 +444,16 @@ document.getElementById('search').addEventListener('input', function(e){
 });
 document.getElementById('sortSel').addEventListener('change', function(e){ SORT_KEY = e.target.value; render(CREATORS); });
 document.getElementById('trustedOnly').addEventListener('change', function(e){ TRUSTED_ONLY = e.target.checked; render(CREATORS); });
+document.getElementById('addrForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var v = document.getElementById('addrInput').value.trim();
+  if(/^0x[0-9a-fA-F]{40}$/.test(v)){
+    document.getElementById('addrErr').style.display = 'none';
+    location.href = 'analyze?address=' + v;
+  } else {
+    document.getElementById('addrErr').style.display = 'block';
+  }
+});
 load();
 setInterval(load, 20000);
 </script>
