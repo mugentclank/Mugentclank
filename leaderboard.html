@@ -514,6 +514,40 @@ thead th{top:60px}
  .cwrap{gap:9px}
 }
 </style>
+<style id="mc-rankings-header-toolbar-fix">
+/* mc-rankings-header-toolbar-fix 2026-12-12: sticky thead clipped labels
+   (TRUST SCOR / BEST MC) and covered first row; toolbar heights uneven */
+thead th{position:static!important;top:auto!important;overflow:visible!important;
+ white-space:nowrap!important;font-size:10.5px!important;letter-spacing:.06em!important;
+ padding:12px 8px!important;line-height:1.3!important}
+.tablewrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+table{min-width:840px}
+col.c-rank{width:42px}col.c-creator{width:23%}col.c-addr{width:11%}col.c-score{width:18%}
+col.c-launch{width:8%}col.c-vol{width:12%}col.c-mcap{width:12%}col.c-holders{width:9%}col.c-status{width:12%}
+tbody tr:first-child td{padding-top:12px!important}
+.controls{display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;margin:0 0 14px!important}
+.controls .search{flex:1 1 280px!important;min-width:220px!important;max-width:420px!important}
+.controls .search input{height:44px!important;min-height:44px!important;max-height:44px!important;width:100%!important;box-sizing:border-box!important}
+.controls label{display:inline-flex!important;align-items:center!important;gap:8px!important;height:44px!important;
+ font-size:13px!important;font-weight:600!important;color:#9aa6c2!important;white-space:nowrap!important}
+.controls select{height:44px!important;min-height:44px!important;box-sizing:border-box!important;padding:0 34px 0 12px!important}
+.controls .chk{cursor:pointer!important;user-select:none}
+.controls .chk input[type=checkbox]{appearance:none!important;-webkit-appearance:none!important;width:20px!important;height:20px!important;
+ flex:0 0 auto!important;margin:0!important;border-radius:6px!important;border:1.5px solid rgba(255,255,255,.28)!important;
+ background:rgba(255,255,255,.04)!important;cursor:pointer!important;position:relative!important;transition:background .15s ease,border-color .15s ease}
+.controls .chk input[type=checkbox]:checked{background:#0052FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/13px no-repeat!important;border-color:#0052FF!important}
+.controls .chk input[type=checkbox]:focus-visible{outline:2px solid #2f6bff!important;outline-offset:2px!important}
+@media(min-width:901px) and (max-width:1150px){
+ table{min-width:760px}
+ col.c-addr,col.c-launch{width:0!important}
+ col.c-creator{width:28%}col.c-score{width:20%}col.c-vol{width:14%}col.c-mcap{width:14%}col.c-holders{width:10%}col.c-status{width:14%}
+}
+@media(max-width:900px){
+ .controls{gap:10px!important}
+ .controls .search{flex:1 1 100%!important;max-width:100%!important}
+ .controls label{height:44px!important}
+}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard" class=active>Creator Rankings</a><a href="latest">New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Creator <span>Rankings.</span></h1>
