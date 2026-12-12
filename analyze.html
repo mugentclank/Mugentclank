@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MugentClank Analyze — know your clanker</title>
+<meta name="description" content="Paste any Base address: token analysis or wallet deploy history with MugentClank Trust Score. How many times has this creator deployed?">
+<meta property="og:title" content="MugentClank Analyze — know your clanker">
+<meta property="og:description" content="Token + wallet analysis for Clanker on Base: deploy history, Trust Score, market data.">
+<meta property="og:image" content="https://raspy-term-16e0.mugentclank.workers.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060913;color:#f2f5ff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#2f6bff;text-decoration:none}.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;padding:6px 0 18px}
+.logo{font-weight:900;font-size:19px;color:#f2f5ff}.logo span{color:#2f6bff}
+.badge{border:1px solid rgba(47,107,255,.45);background:rgba(0,82,255,.12);color:#bcd0ff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+h1{font-size:clamp(34px,7vw,54px);margin:14px 0 8px;letter-spacing:-.03em;line-height:1.02}h1 span{color:#2f6bff}
+.sub{color:#9aa6c2;font-size:15px;line-height:1.65;max-width:640px}
+.search{display:flex;gap:8px;margin:22px 0 10px;flex-wrap:wrap}
+.search input{flex:1;min-width:240px;background:#0d1326;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#f2f5ff;padding:15px 16px;font-family:'JetBrains Mono',monospace;font-size:14px;outline:none}
+.search input:focus{border-color:#2f6bff}
+.search button{background:#0052FF;color:#fff;border:0;border-radius:14px;padding:15px 26px;font-weight:800;font-size:15px;cursor:pointer;min-height:52px}
+.search button:disabled{opacity:.55}
+.hint{color:#6f7b98;font-size:13px;line-height:1.7}.hint a{cursor:pointer}
+.card{background:#0d1326;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;margin:16px 0}
+.card h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}.card h3{margin:0 0 12px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#9aa6c2}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12.5px;word-break:break-all;color:#9aa6c2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.stat{background:#111a33;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px}
+.stat small{display:block;color:#9aa6c2;font-size:11px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.stat b{font-size:21px;letter-spacing:-.02em}
+.scorebar{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.scorebar i{display:block;height:100%;background:linear-gradient(90deg,#0052FF,#38bdf8);border-radius:999px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;border:1px solid rgba(255,255,255,.15);color:#bcd0ff}
+.pill.warn{color:#fbbf24;border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.1)}
+.pill.good{color:#4ade80;border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.1)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07)}
+th{color:#9aa6c2;font-size:11px;letter-spacing:.06em;text-transform:uppercase}td:first-child,th:first-child{text-align:left}
+tr.clickable{cursor:pointer}tr.clickable:hover td{background:rgba(47,107,255,.07)}
+.err{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.45);color:#fda4af;border-radius:14px;padding:16px;margin:16px 0;line-height:1.6}
+footer{color:#6f7b98;font-size:12.5px;line-height:1.75;margin-top:28px}
+@media(max-width:560px){th:nth-child(4),td:nth-child(4){display:none}}
+</style></head><body><div class="wrap">
+<header><a class="logo" href="https://mugentclank.github.io/Mugentclank/">Mugent<span>Clank</span></a><span class="badge">Analyze · Base</span></header>
+<h1>Know your <span>clanker.</span></h1>
+<p class="sub">Paste any Base address. A token contract gets full token analysis; a wallet gets its complete Clanker deploy history — how many times this creator has deployed, and how those launches did. Scored with MugentClank Trust Score.</p>
+<div class="search">
+<input id="addr" placeholder="0x… token contract or wallet address" autocomplete="off" spellcheck="false">
+<button id="go">Analyze</button>
+</div>
+<div class="hint">Try: <a data-a="0x1f2Bd376C9E8f6eC660cFB1d0074e0e46120cCCC">$MCLANK token</a> · <a data-a="0x9f8f9878Dd238DbD687F72d0fEFF5C96FdE0853f">its creator wallet</a> · No login, no wallet connection.</div>
+<div id="out"></div>
+<footer>Data: Clanker (clanker.world) · Base RPC · MugentClank leaderboard. Deploy history covers launches indexed by Clanker; very old or unindexed launches may not appear.<br>
+Not financial advice. Always verify contracts yourself before trading.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const API="https://raspy-term-16e0.mugentclank.workers.dev/api/analyze?address=";
+const fmt=n=>n==null?"—":n>=1e6?"$"+(n/1e6).toFixed(2)+"M":n>=1e3?"$"+(n/1e3).toFixed(1)+"k":"$"+Number(n).toFixed(2);
+const short=a=>a?a.slice(0,6)+"…"+a.slice(-4):"—";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const age=iso=>{if(!iso)return"—";const d=(Date.now()-new Date(iso))/864e5;return d<1?Math.max(1,Math.round(d*24))+"h ago":d<60?Math.round(d)+"d ago":(d/30.4).toFixed(1)+"mo ago"};
+const date=iso=>iso?new Date(iso).toISOString().slice(0,10):"—";
+function creatorCard(c,title){
+ if(!c)return"";
+ const rank=c.rank?` · Rank #${c.rank} on MugentClank`:"";
+ const known=c.rank?`<span class="pill good">Indexed creator</span>`:`<span class="pill warn">Not in MugentClank top 50</span>`;
+ return `<div class="card"><h3>${title}</h3>
+ <h2>${c.handle?esc(c.handle):short(c.address)}</h2>
+ <div class="mono"><a href="https://basescan.org/address/${c.address}" target="_blank" rel="noopener">${c.address}</a></div>
+ <div style="margin:12px 0 4px"><b style="font-size:30px">${c.score}</b> <span style="color:#9aa6c2">/ 100 Trust Score · ${esc(c.status)}${rank}</span></div>
+ <div class="scorebar"><i style="width:${c.score}%"></i></div>
+ <div style="margin:10px 0">${known} <span class="pill">Deployed ${c.launches}× on Clanker</span></div>
+ <div class="grid">
+  <div class="stat"><small>Total deploys</small><b>${c.launches}</b></div>
+  <div class="stat"><small>Best token</small><b>${c.bestSymbol?"$"+esc(c.bestSymbol):"—"}</b></div>
+  <div class="stat"><small>Best mcap</small><b>${fmt(c.bestMcap)}</b></div>
+  <div class="stat"><small>Volume 24h (all)</small><b>${fmt(c.vol24h)}</b></div>
+  <div class="stat"><small>Last launch</small><b>${age(c.lastLaunch)}</b></div>
+ </div></div>`;
+}
+function tokenTable(tokens,title){
+ if(!tokens||!tokens.length)return"";
+ const rows=tokens.map(t=>`<tr class="clickable" data-a="${t.token}"><td><b>$${esc(t.symbol)}</b><br><span style="color:#9aa6c2">${esc((t.name||"").slice(0,26))}</span></td><td>${fmt(t.marketCap)}</td><td>${fmt(t.vol24h)}</td><td>${t.holders==null?"—":t.holders.toLocaleString()}</td><td>${date(t.createdAt)}</td></tr>`).join("");
+ return `<div class="card"><h3>${title}</h3><table><thead><tr><th>Token</th><th>Mcap</th><th>Vol 24h</th><th>Holders</th><th>Launched</th></tr></thead><tbody>${rows}</tbody></table><div class="hint" style="margin-top:10px">Tap a token to analyze it.</div></div>`;
+}
+async function analyze(a){
+ a=(a||"").trim();
+ if(!/^0x[0-9a-fA-F]{40}$/.test(a)){$("out").innerHTML=`<div class="err">That doesn't look like a Base address. Paste a full 0x… address (42 characters).</div>`;return}
+ $("addr").value=a;
+ history.replaceState(null,"","?address="+a);
+ $("go").disabled=true;$("out").innerHTML=`<div class="card">Analyzing ${short(a)} on Base…</div>`;
+ try{
+  const r=await fetch(API+a+"&t="+Date.now(),{cache:"no-store"});
+  const d=await r.json();
+  if(!r.ok||d.error)throw new Error(d.error||("HTTP "+r.status));
+  let h="";
+  if(d.type==="token"){
+   const t=d.token;
+   h+=`<div class="card"><h3>Token analysis</h3><h2>$${esc(t.symbol)} <span style="color:#9aa6c2;font-size:16px">${esc(t.name)}</span></h2>
+   <div class="mono"><a href="https://basescan.org/token/${t.token}" target="_blank" rel="noopener">${t.token}</a></div>
+   <div style="margin:10px 0"><span class="pill">Launched ${age(t.createdAt)} · ${date(t.createdAt)}</span> ${t.verified?'<span class="pill good">Verified on Clanker</span>':""}</div>
+   <div class="grid">
+    <div class="stat"><small>Market cap</small><b>${fmt(t.marketCap)}</b></div>
+    <div class="stat"><small>Volume 24h</small><b>${fmt(t.vol24h)}</b></div>
+    <div class="stat"><small>Holders</small><b>${t.holders==null?"—":t.holders.toLocaleString()}</b></div>
+    <div class="stat"><small>Price</small><b>${t.priceUsd?"$"+Number(t.priceUsd).toPrecision(3):"—"}</b></div>
+    <div class="stat"><small>Creator deploys</small><b>${d.creator?d.creator.launches+"×":"—"}</b></div>
+   </div>
+   ${d.creator&&d.creator.launches>=10?`<div class="hint">⚠️ Serial deployer: this creator has launched ${d.creator.launches} tokens. Check the track record below before trusting this one.</div>`:""}
+   ${d.creator&&!d.creator.rank?`<div class="hint">Creator is not in the MugentClank top 50 — treat name/handle claims with care and verify the contract.</div>`:""}
+   </div>`;
+   h+=creatorCard(d.creator,"Creator reputation");
+   h+=tokenTable(d.creatorTokens,"Other tokens by this creator");
+  }else{
+   h+=`<div class="card"><h3>Wallet analysis</h3><h2>${d.creator&&d.creator.handle?esc(d.creator.handle):short(d.address)}</h2>
+   <div class="mono"><a href="https://basescan.org/address/${d.address}" target="_blank" rel="noopener">${d.address}</a></div>
+   <div class="grid">
+    <div class="stat"><small>ETH balance (Base)</small><b>${d.ethBalance==null?"—":Number(d.ethBalance).toFixed(4)+" ETH"}</b></div>
+    <div class="stat"><small>Clanker deploys</small><b>${d.launches}</b></div>
+    <div class="stat"><small>Trust Score</small><b>${d.creator?d.creator.score+" / 100":"—"}</b></div>
+   </div>
+   ${d.launches===0?`<div class="hint">No Clanker launches found for this wallet.</div>`:""}
+   </div>`;
+   if(d.launches>0){h+=creatorCard(d.creator,"Creator reputation");h+=tokenTable(d.tokens,"All Clanker deploys ("+d.launches+")");}
+  }
+  $("out").innerHTML=h;
+  document.querySelectorAll("tr.clickable").forEach(tr=>tr.onclick=()=>{analyze(tr.dataset.a);window.scrollTo({top:0,behavior:"smooth"})});
+ }catch(e){
+  $("out").innerHTML=`<div class="err">Analysis failed: ${esc(e.message)}. The address may not be a Clanker token or creator, or upstream data is temporarily unavailable — try again in a moment.</div>`;
+ }finally{$("go").disabled=false}
+}
+$("go").onclick=()=>analyze($("addr").value);
+$("addr").addEventListener("keydown",e=>{if(e.key==="Enter")analyze($("addr").value)});
+document.querySelectorAll("[data-a]").forEach(el=>el.onclick=()=>analyze(el.dataset.a));
+const q=new URLSearchParams(location.search).get("address");
+if(q)analyze(q);
+</script></body></html>
