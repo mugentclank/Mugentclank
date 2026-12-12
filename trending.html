@@ -382,6 +382,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  tbody tr:first-child td{padding-top:14px!important}
 }
 </style>
+<style id="mc-verified-v8">
+/* mc-verified-v8: verified = white check in bright green circle 18px, never clipped */
+.fname{gap:6px!important}
+.ftitle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbadge{width:18px!important;height:18px!important;flex:0 0 18px!important;border-radius:50%!important;background:#22c55e!important;border:1.5px solid #4ade80!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 0 0 2px rgba(34,197,94,.28)!important;vertical-align:middle}
+.vbadge svg{width:11px;height:11px;display:block}
+.tok .sym{display:flex;align-items:center;gap:6px}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="homebtn" href="./" aria-label="Home" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Home</a><a href="leaderboard">Creator Rankings</a><a href="latest">New Launches</a><a href="analyze">Analyze</a><a href="trending" class=active>Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Trending <span>on Clanker.</span></h1>
@@ -417,7 +425,7 @@ async function load(){
       const chg=(t.change24h>=0?"+":"")+Number(t.change24h||0).toFixed(1)+"%";
       return `<a class="tok" href="analyze?address=${esc(t.token)}">
       ${t.img?`<img src="${esc(t.img)}" alt="" loading="lazy" onerror="this.style.display='none'">`:""}
-      <div class="sym">#${i+1} $${esc(t.symbol)}</div><div class="nm">${esc(t.name)}</div>
+      <div class="sym">#${i+1} $${esc(t.symbol)}${t.verified?'<span class="vbadge" title="Verified" aria-label="Verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':""}</div><div class="nm">${esc(t.name)}</div>
       <div class="nums"><div><span>Mcap</span><b>${fmt(t.marketCap)}</b></div><div><span>Vol 24h</span><b>${fmt(t.vol24h)}</b></div></div>
       <div class="when">24h <span class="${t.change24h>=0?"up":"down"}">${chg}</span> · ${Number(t.holders||0).toLocaleString("en-US")} holders</div></a>`;
     }).join(""):'<p class="muted">Trending data unavailable right now.</p>';
