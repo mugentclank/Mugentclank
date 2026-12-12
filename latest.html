@@ -407,7 +407,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .fnums div{min-width:64px}
 .fnums span{display:block;color:#7d8aa8;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .fnums b{font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.fchev{flex:0 0 auto;color:#5b6a8c;font-size:18px;font-weight:700}
+.fchev{display:none!important}
 .feed .empty-note{color:#9aa6c2;padding:26px 18px;text-align:center;font-size:14px;line-height:1.6}
 .skel-feed{height:70px;margin:0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.06)}
 @media(max-width:900px){
@@ -522,7 +522,7 @@ function renderFeed(){
     <span class="fmain"><span class="fname">${esc(t.name||t.symbol)} <span class="sym">$${esc(t.symbol)}</span>${t.verified?'<span class="vbadge">✓ Verified</span>':""}</span>
     <span class="fsub">${subBits}</span></span>
     <span class="fnums"><div><span>Mcap</span><b>${fmt(t.marketCap)}</b></div><div><span>Vol 24h</span><b>${fmt(t.vol24h)}</b></div><div class="fhold"><span>Holders</span><b>${t.holders?Number(t.holders).toLocaleString("en-US"):"—"}</b></div>${scoreHtml}</span>
-    <span class="fchev">›</span></a>`;}).join("");
+    </a>`;}).join("");
 }
 document.querySelectorAll(".fchip").forEach(b=>b.addEventListener("click",()=>{
   FILTER=b.dataset.f;
