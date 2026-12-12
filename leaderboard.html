@@ -633,6 +633,32 @@ tbody tr:first-child td{padding-top:14px!important}
  tbody td:nth-child(8)::after{content:" holders"!important;color:#6f7b98;font-size:11px}
 }
 </style>
+<style id="mc-rankings-score-v4">
+/* mc-rankings-score-v4 2026-12-13 FINAL override: Trust Score + Best Mcap
+   visible in every rankings row at every width 320-1920, no overlap.
+   Beats all earlier column-hiding rules (last in head, !important). */
+@media(min-width:901px){
+ .tablewrap{overflow-x:auto!important}
+ table{min-width:820px!important}
+ thead th:nth-child(4),tbody td:nth-child(4),
+ thead th:nth-child(7),tbody td:nth-child(7){
+  display:table-cell!important;visibility:visible!important;opacity:1!important;width:auto!important}
+ col.c-score{width:17%!important}col.c-mcap{width:12%!important}
+ .scorecell{display:flex!important;align-items:center!important;gap:7px!important;justify-content:flex-end!important;min-width:0!important;visibility:visible!important}
+ .scorecell b{display:block!important;font-size:15px!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+ .scorecell .mini{display:block!important;visibility:visible!important;flex:1 1 auto!important;min-width:28px!important;max-width:64px!important;height:6px!important}
+ .scorecell span{display:block!important;white-space:nowrap!important}
+}
+@media(min-width:901px) and (max-width:1150px){table{min-width:740px!important}}
+@media(max-width:900px){
+ tbody td:nth-child(4){display:block!important;visibility:visible!important;opacity:1!important;grid-area:score!important}
+ tbody td:nth-child(7){display:block!important;visibility:visible!important;opacity:1!important;grid-area:mcap!important;text-align:right!important}
+ .scorecell{display:flex!important;visibility:visible!important;align-items:center!important;gap:6px!important;justify-content:flex-end!important}
+ .scorecell b{display:block!important;font-size:15px!important;white-space:nowrap!important}
+ .scorecell .mini{display:block!important;visibility:visible!important;flex:0 0 32px!important;width:32px!important;min-width:32px!important;height:6px!important}
+ .scorecell span{display:block!important;white-space:nowrap!important}
+}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard" class=active>Creator Rankings</a><a href="latest">New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Creator <span>Rankings.</span></h1>
