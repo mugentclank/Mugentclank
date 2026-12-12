@@ -52,7 +52,22 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:rgba(47,107,255,.07
 .err{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.45);color:#fda4af;border-radius:14px;padding:16px;margin:16px 0;line-height:1.6}
 footer{color:#6f7b98;font-size:12.5px;line-height:1.75;margin-top:28px}
 @media(max-width:560px){th:nth-child(4),td:nth-child(4){display:none}}
-.skel{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:10px}.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);animation:skel 1.3s infinite}@keyframes skel{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.skel-row{height:52px;margin:10px 0}.skel-card{height:150px}.skel-line{height:16px;margin:10px 0}html,body{overflow-x:clip}img{max-width:100%}</style></head><body><div class="wrap">
+.skel{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:10px}.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);animation:skel 1.3s infinite}@keyframes skel{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.skel-row{height:52px;margin:10px 0}.skel-card{height:150px}.skel-line{height:16px;margin:10px 0}html,body{overflow-x:clip}img{max-width:100%}
+/* mobile fix 2026-12-12: nav pill row + sane type scale */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:900px){
+ header{row-gap:4px}
+ header nav{order:3;flex:1 1 100%;overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{white-space:nowrap;flex:none}
+ h1{font-size:clamp(30px,9vw,40px)}
+}
+@media(max-width:640px){
+ h1{font-size:32px;line-height:1.05;margin:10px 0 6px}
+ h2{font-size:22px}
+ .wrap{padding:14px 14px 48px}
+}
+</style></head><body><div class="wrap">
 <header><a class="logo" href="./">Mugent<span>Clank</span></a><nav style="display:flex;gap:4px;flex-wrap:wrap;align-items:center"><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard" style="font-size:13.5px;font-weight:600;color:#9aa6c2;padding:9px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;">Leaderboard</a><a href="latest" style="font-size:13.5px;font-weight:600;color:#9aa6c2;padding:9px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;">Latest launches</a><a href="analyze" style="font-size:13.5px;font-weight:600;color:#fff;padding:9px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;background:rgba(0,82,255,.28)">Analyze</a><a href="trending" style="font-size:13.5px;font-weight:600;color:#9aa6c2;padding:9px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;">Trending</a><a href="how-it-works" style="font-size:13.5px;font-weight:600;color:#9aa6c2;padding:9px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;">How it works</a></nav></header>
 <h1>Know your <span>clanker.</span></h1>
 <p class="sub">Paste any Base address. A token contract gets full token analysis; a wallet gets its complete Clanker deploy history — how many times this creator has deployed, and how those launches did. Scored with MugentClank Trust Score.</p>

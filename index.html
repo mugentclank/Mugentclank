@@ -205,7 +205,34 @@ section{padding:48px 0}
   .loading,.errbox,.empty{background:var(--card);border:1px solid var(--line);border-radius:16px}
 }
 @media(max-width:560px){.hero{padding-top:24px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:12px 10px}.stat b{font-size:17px}.addr-search button{padding:0 16px}}
-.skel{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:10px}.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);animation:skel 1.3s infinite}@keyframes skel{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.skel-row{height:52px;margin:10px 0}.skel-card{height:150px}.skel-line{height:16px;margin:10px 0}html,body{overflow-x:clip}img{max-width:100%}</style>
+.skel{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:10px}.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);animation:skel 1.3s infinite}@keyframes skel{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.skel-row{height:52px;margin:10px 0}.skel-card{height:150px}.skel-line{height:16px;margin:10px 0}html,body{overflow-x:clip}img{max-width:100%}
+/* mobile fix 2026-12-12: nav pill row + sane type scale */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:900px){
+ header .nav{flex-wrap:wrap;row-gap:2px;padding-top:8px;padding-bottom:8px}
+ .nav-links{order:3;flex:1 1 100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+ .nav-links::-webkit-scrollbar{display:none}
+ .nav-links a{display:inline-flex!important;white-space:nowrap;flex:none;padding:8px 11px;font-size:13.5px;min-height:38px}
+ h1{font-size:clamp(34px,10vw,44px)}
+}
+@media(max-width:640px){
+ h1{font-size:36px;line-height:1.02;margin:12px 0 8px}
+ .lead{font-size:15px;line-height:1.55}
+ .hero{padding:22px 0 14px}
+ section{padding:32px 0}
+ h2{font-size:26px}
+ .eyebrow{font-size:11px;padding:6px 10px}
+ .hero-actions{margin-top:16px}
+ .hero-actions a{min-height:44px;padding:11px 16px;font-size:14px}
+ .stats{margin-top:18px}
+ .stat{padding:11px 9px}
+ .stat b{font-size:16px}
+ .stat span{font-size:11px}
+ .addr-search{margin-top:16px}
+ .addr-search input{min-height:48px}
+ .addr-search button{min-height:48px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="#"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav class="nav-links"><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a><a class="xlink" href="https://x.com/mugentclank" target="_blank" rel="noopener" aria-label="MugentClank on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@mugentclank</span></a></nav></div></header>
@@ -219,7 +246,7 @@ section{padding:48px 0}
       <p class="lead">The onchain reputation layer for Clanker creators on Base. See who's building for real — and who's just launching.</p>
       <form class="addr-search" id="addrForm" autocomplete="off"><div class="box"><input id="addrInput" type="text" inputmode="text" spellcheck="false" placeholder="Paste a creator or token address…" aria-label="Paste a creator or token address"><button type="submit">Analyze</button></div><div class="addr-err" id="addrErr">That doesn't look like a Base address — paste a 0x address (42 characters).</div><div class="addr-hint">Check any Clanker creator or token: deploy history + Trust Score. No login.</div></form>
       <div class="hero-actions"><a class="primary" href="leaderboard">Explore leaderboard →</a><a class="secondary" href="how-it-works">How it works</a></div>
-      <div class="stats"><div class="stat"><b id="statCreators">…</b><span>Creators indexed (live window)</span></div><div class="stat"><b id="statTop">…</b><span>Top Trust Score</span></div><div class="stat"><b id="statScanned">…</b><span>Recent launches scanned</span></div></div>
+      <div class="stats"><div class="stat"><b id="statCreators">—</b><span>Creators indexed (live window)</span></div><div class="stat"><b id="statTop">—</b><span>Top Trust Score</span></div><div class="stat"><b id="statScanned">—</b><span>Recent launches scanned</span></div></div>
       <p style="margin-top:22px;color:var(--muted2);font-size:13.5px">Built by <b style="color:#fff">MugentClank</b> for the Clanker community on Base.</p>
     </div>
     <article class="profile" id="fCard" aria-label="Top creator profile" title="Analyze this creator">
@@ -394,7 +421,7 @@ function load(){
   if(!HAS_LIVE){ loadingEl.style.display = 'block'; }
   errEl.style.display = 'none';
   var settled = false;
-  var guard = setTimeout(function(){ if(!settled && !HAS_LIVE){ settled = true; applyFallback(); } }, 20000);
+  var guard = setTimeout(function(){ if(!settled && !HAS_LIVE){ settled = true; applyFallback(); } }, 12000);
   fetchJson(API_URL + '?t=' + Date.now())
     .then(function(d){ if(!settled){ settled = true; clearTimeout(guard); HAS_LIVE = true; applyData(d); } })
     .catch(function(){
