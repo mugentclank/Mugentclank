@@ -465,6 +465,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .fnums{grid-template-columns:72px 72px 56px 100px!important;justify-content:start!important;gap:14px!important}
 }
 </style>
+<style id="mc-latest-order-v3">
+/* mc-latest-order-v3: by, Trust Score, Vol, Holders, Mcap, Liquidity */
+.fnums{grid-template-columns:104px 88px 64px 88px 88px!important;gap:16px!important}
+@media(min-width:901px) and (max-width:1150px){
+ .fmain{flex-basis:240px!important}
+ .fnums{gap:12px!important}
+}
+@media(max-width:900px){
+ .fnums{grid-template-columns:1.2fr .75fr .6fr .75fr .85fr!important;gap:8px!important;justify-content:stretch!important}
+ .fnums span{font-size:9px!important;letter-spacing:.05em!important}
+ .fnums b{font-size:12.5px!important}
+ .fscore b{font-size:15px!important}
+ .stbadge{font-size:9px!important;padding:2px 6px!important}
+}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="homebtn" href="./" aria-label="Home" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Home</a><a href="leaderboard">Creator Rankings</a><a href="latest" class=active>New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>New Clanker <span>launches.</span></h1>
@@ -521,7 +536,7 @@ function renderFeed(){
     <span class="fava">${t.img?`<img src="${esc(t.img)}" alt="" loading="lazy" onerror="this.remove()">`:esc((t.symbol||t.name||"?").charAt(0).toUpperCase())}</span>
     <span class="fmain"><span class="fname">${esc(t.name||t.symbol)} <span class="sym">$${esc(t.symbol)}</span>${t.verified?'<span class="vbadge">✓ Verified</span>':""}</span>
     <span class="fsub">${subBits}</span></span>
-    <span class="fnums"><div><span>Mcap</span><b>${fmt(t.marketCap)}</b></div><div><span>Vol 24h</span><b>${fmt(t.vol24h)}</b></div><div class="fhold"><span>Holders</span><b>${t.holders?Number(t.holders).toLocaleString("en-US"):"—"}</b></div>${scoreHtml}</span>
+    <span class="fnums">${scoreHtml}<div><span>Vol 24h</span><b>${fmt(t.vol24h)}</b></div><div class="fhold"><span>Holders</span><b>${t.holders?Number(t.holders).toLocaleString("en-US"):"—"}</b></div><div><span>Mcap</span><b>${fmt(t.marketCap)}</b></div><div><span>Liquidity</span><b>${fmt(t.liquidityUsd)}</b></div></span>
     </a>`;}).join("");
 }
 document.querySelectorAll(".fchip").forEach(b=>b.addEventListener("click",()=>{
