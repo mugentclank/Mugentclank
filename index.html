@@ -614,6 +614,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .caveat .chips{justify-content:flex-start!important}
 @media(max-width:900px){.caveat{flex-wrap:wrap!important}.caveat .chips{flex-wrap:wrap!important}}
 </style>
+<style id="mc-avatar-table-fix">
+/* mc-avatar-table-fix 2026-12-12: avatar box at ALL widths (was <=900px only) */
+.mc-ava{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2f6bff,#173a8f);color:#fff;font-size:14px;font-weight:800;flex:0 0 auto}
+.cwrap{display:flex;align-items:center;gap:10px;min-width:0}
+.cmeta{min-width:0;flex:1 1 auto}
+.cmeta a,.cmeta .cname{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmeta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .creator{min-width:0;overflow:hidden}
+@media(max-width:900px){
+ .mc-ava{margin:0!important}
+ .cwrap{gap:9px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="#"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav class="nav-links"><a href="leaderboard">Creator Rankings</a><a href="latest">New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a><a class="xlink" href="https://x.com/mugentclank" target="_blank" rel="noopener" aria-label="MugentClank on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@mugentclank</span></a></nav></div></header>
@@ -733,7 +746,7 @@ function render(list){
     var name = nameOf(c);
     var nameHtml = c.bestToken ? '<a href="https://www.clanker.world/clanker/'+esc(c.bestToken)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+esc(name)+'</a>' : esc(name);
     var small = c.bestSymbol ? esc(shortAddr(c.address))+' · best: $'+esc(c.bestSymbol) : esc(shortAddr(c.address));
-    var creatorHtml = '<div class="creator"><span class="mc-ava">'+esc((name||'?').replace(/^@/,'').charAt(0).toUpperCase())+'</span>'+nameHtml+'<small>'+small+'</small></div>';
+    var creatorHtml = '<div class="creator"><span class="cwrap"><span class="mc-ava" aria-hidden="true">'+esc((name||'?').replace(/^@/,'').charAt(0).toUpperCase())+'</span><span class="cmeta">'+nameHtml+'<small>'+small+'</small></span></span></div>';
     return '<div class="row" onclick="rowTap('+i+',\''+esc(c.address)+'\')"><div class="rank">'+String(i+1).padStart(2,'0')+'</div>'+creatorHtml+'<div class="addr-col" style="font-family:JetBrains Mono,monospace;font-size:13px;color:var(--muted)">'+esc(shortAddr(c.address))+'</div><div class="scorecell"><b>'+c.score+'</b><div class="mini"><i style="width:'+c.score+'%"></i></div><span style="color:var(--muted2);font-size:12px">/100</span></div><div class="launches" style="color:var(--muted)">'+launch+'</div><div class="vol" style="color:var(--muted)">'+(c.volText || fmtMoney(c.vol24h))+'</div><div class="mcap" style="color:var(--muted)">'+(c.bestMcap ? fmtMoney(c.bestMcap) : '—')+'</div><div class="holders" style="color:var(--muted)">'+(c.holders ? Number(c.holders).toLocaleString('en-US') : '—')+'</div><div class="statuscell">'+pill(c.status)+'</div></div>'+detailHtml(c, i);
   }).join('');
   emptyEl.style.display = list.length ? 'none' : 'block';

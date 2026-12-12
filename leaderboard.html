@@ -491,6 +491,29 @@ td.rank.top3{color:#f0a35e!important;font-weight:800}
  .pod .pscore b{font-size:28px}
 }
 </style>
+<style id="mc-avatar-table-fix">
+/* mc-avatar-table-fix 2026-12-12: avatar box at ALL widths (was <=900px only,
+   so desktop-mode phones showed initial merged into the name), roomier table */
+.mc-ava{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2f6bff,#173a8f);color:#fff;font-size:14px;font-weight:800;flex:0 0 auto}
+.cwrap{display:flex;align-items:center;gap:10px;min-width:0}
+.cmeta{min-width:0;flex:1 1 auto}
+.cmeta a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmeta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td.creator{white-space:nowrap;overflow:hidden}
+td.addr{font-size:11px}
+.scorecell .mini{min-width:26px}
+thead th{top:60px}
+@media(min-width:901px) and (max-width:1150px){
+ /* mid width: drop Address + Launches so columns stop stacking */
+ thead th:nth-child(3),tbody td:nth-child(3),thead th:nth-child(5),tbody td:nth-child(5){display:none}
+ col.c-creator{width:27%}col.c-score{width:19%}col.c-vol{width:13%}col.c-mcap{width:13%}col.c-holders{width:9%}col.c-status{width:13%}
+ tbody td{padding:12px 8px}
+}
+@media(max-width:900px){
+ td.creator .mc-ava{float:none!important;margin:0!important}
+ .cwrap{gap:9px}
+}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard" class=active>Creator Rankings</a><a href="latest">New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Creator <span>Rankings.</span></h1>
@@ -562,7 +585,7 @@ function render(){
   $("rows").innerHTML=list.map((c,i)=>{
       const name=cname(c); const r=offset+i+1;
       return `<tr><td class="rank${r<=3?" top"+r:""}">${String(r).padStart(2,"0")}</td>
-      <td class="creator"><span class="mc-ava">${esc((name||"?").replace(/^@/,"").charAt(0).toUpperCase())}</span><a href="analyze?address=${c.address}">${esc(name)}</a><small>${short(c.address)}${c.bestSymbol?" · best: $"+esc(c.bestSymbol):""}</small></td>
+      <td class="creator"><span class="cwrap"><span class="mc-ava" aria-hidden="true">${esc((name||"?").replace(/^@/,"").charAt(0).toUpperCase())}</span><span class="cmeta"><a href="analyze?address=${c.address}">${esc(name)}</a><small>${short(c.address)}${c.bestSymbol?" · best: $"+esc(c.bestSymbol):""}</small></span></span></td>
       <td class="addr">${short(c.address)}</td>
       <td><div class="scorecell"><b>${c.score}</b><div class="mini"><i style="width:${c.score}%"></i></div><span>/100</span></div></td>
       <td>${c.launches}</td><td>${fmt(c.vol24h)}</td>
