@@ -548,6 +548,19 @@ tbody tr:first-child td{padding-top:12px!important}
  .controls label{height:44px!important}
 }
 </style>
+<style id="mc-rankings-row4-fix">
+/* mc-rankings-row4-fix 2026-12-12: first table row (#4 under podium, #1 when
+   filtered) was covered by the sticky thead offset inside the overflow-x
+   scroll container. Header fully static, no overlap, clean spacing. */
+thead,thead th{position:static!important;top:auto!important;z-index:auto!important}
+.tablewrap{overflow-x:auto!important;overflow-y:visible!important}
+.podium{margin:14px 0 16px!important;position:relative;z-index:0}
+.card{position:relative;z-index:0;margin-top:0!important}
+.controls{margin-bottom:14px!important}
+tbody tr:first-child td{padding-top:14px!important}
+@media(min-width:901px){.tablewrap{overflow:visible!important}}
+@media(max-width:900px){.tablewrap{overflow:visible!important}tbody tr:first-child{margin-top:2px}}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard" class=active>Creator Rankings</a><a href="latest">New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Creator <span>Rankings.</span></h1>
