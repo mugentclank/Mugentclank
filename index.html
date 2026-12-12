@@ -337,7 +337,7 @@ function applyData(d){
   document.getElementById('statScanned').textContent = d.scanned;
   document.getElementById('lbSub').textContent = 'Showing live creators from the last '+d.scanned+' launches · '+d.creatorsIndexed+' creators indexed';
   var t = new Date(d.updatedAt);
-  document.getElementById('chipUpdated').textContent = 'Updated '+t.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'2-digit',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+  document.getElementById('chipUpdated').textContent = 'Updated '+t.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'2-digit',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'})+' · auto-refresh 20s';
 }
 
 var FALLBACK_RAW=[
@@ -361,21 +361,28 @@ function applyFallback(){
 
 function fetchJson(u){
   var ctrl = ('AbortController' in window) ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 7000) : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
   var opts = {cache:'no-store'};
   if(ctrl) opts.signal = ctrl.signal;
   return fetch(u, opts).then(function(r){ if(timer) clearTimeout(timer); if(!r.ok) throw new Error('bad response'); return r.json(); }).catch(function(e){ if(timer) clearTimeout(timer); throw e; });
 }
+var HAS_LIVE = false;
 function load(){
-  loadingEl.style.display = 'block';
+  if(!HAS_LIVE){ loadingEl.style.display = 'block'; }
   errEl.style.display = 'none';
   var settled = false;
-  var guard = setTimeout(function(){ if(!settled){ settled = true; applyFallback(); } }, 10000);
-  fetchJson(API_URL)
-    .catch(function(){ return fetchJson('leaderboard.json'); })
-    .then(function(d){ if(!settled){ settled = true; clearTimeout(guard); applyData(d); } })
-    .catch(function(){ if(!settled){ settled = true; clearTimeout(guard); applyFallback(); } });
+  var guard = setTimeout(function(){ if(!settled && !HAS_LIVE){ settled = true; applyFallback(); } }, 20000);
+  fetchJson(API_URL + '?t=' + Date.now())
+    .then(function(d){ if(!settled){ settled = true; clearTimeout(guard); HAS_LIVE = true; applyData(d); } })
+    .catch(function(){
+      if(settled) return;
+      if(HAS_LIVE){ settled = true; clearTimeout(guard); return; }
+      fetchJson('leaderboard.json?t=' + Date.now())
+        .then(function(d){ if(!settled){ settled = true; clearTimeout(guard); applyData(d); } })
+        .catch(function(){ if(!settled){ settled = true; clearTimeout(guard); applyFallback(); } });
+    });
 }
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) load(); });
 document.getElementById('retry').addEventListener('click', load);
 document.getElementById('search').addEventListener('input', function(e){
   var q = e.target.value.trim().toLowerCase();
@@ -385,7 +392,7 @@ document.getElementById('search').addEventListener('input', function(e){
 document.getElementById('sortSel').addEventListener('change', function(e){ SORT_KEY = e.target.value; render(CREATORS); });
 document.getElementById('trustedOnly').addEventListener('change', function(e){ TRUSTED_ONLY = e.target.checked; render(CREATORS); });
 load();
-setInterval(load, 60000);
+setInterval(load, 20000);
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03903a8340db4344a0dc0e79a49a1bd4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
