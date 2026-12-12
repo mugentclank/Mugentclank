@@ -1,11 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How the Trust Score works — MugentClank</title>
+<link rel="icon" type="image/png" href="https://raspy-term-16e0.mugentclank.workers.dev/favicon.png">
+<title>How it works · MugentClank</title>
 <meta name="description" content="How MugentClank calculates Clanker creator Trust Scores: volume, market cap, holders, launches and verified flag, log-scaled to 100.">
-<meta property="og:title" content="How the Trust Score works — MugentClank">
+<meta property="og:title" content="How it works · MugentClank">
 <meta property="og:description" content="How MugentClank calculates Clanker creator Trust Scores: volume, market cap, holders, launches and verified flag, log-scaled to 100.">
 <meta property="og:image" content="https://raspy-term-16e0.mugentclank.workers.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MugentClank">
+<meta property="og:url" content="https://raspy-term-16e0.mugentclank.workers.dev/how-it-works">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:site" content="@mugentclank">
+<meta name="twitter:title" content="How it works · MugentClank">
+<meta name="twitter:description" content="How MugentClank calculates Clanker creator Trust Scores: volume, market cap, holders, launches and verified flag, log-scaled to 100.">
+<meta name="twitter:image" content="https://raspy-term-16e0.mugentclank.workers.dev/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -50,7 +60,7 @@ th{color:#9aa6c2;font-size:11px;letter-spacing:.06em;text-transform:uppercase}td
 .formula{background:#111a33;border:1px solid rgba(47,107,255,.35);border-radius:14px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9;overflow-x:auto;white-space:nowrap}
 footer{color:#6f7b98;font-size:12.5px;line-height:1.75;margin-top:28px}
 @media(max-width:640px){th.hide,td.hide{display:none}table{font-size:12.5px}th,td{padding:9px 5px}}
-</style></head><body><div class="wrap">
+.skel{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:10px}.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);animation:skel 1.3s infinite}@keyframes skel{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.skel-row{height:52px;margin:10px 0}.skel-card{height:150px}.skel-line{height:16px;margin:10px 0}</style></head><body><div class="wrap">
 <a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a>
 <header><a class="logo" href="./">Mugent<span>Clank</span></a><nav><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works" class=active>How it works</a></nav></header>
 <h1>Reputation, <span>made legible.</span></h1>
@@ -77,7 +87,7 @@ Not financial advice. Trust Score is a reputation signal, not a safety guarantee
 <script>
 const $=id=>document.getElementById(id);
 const API="https://raspy-term-16e0.mugentclank.workers.dev/api/leaderboard";
-const fmt=n=>n==null||isNaN(n)?"—":n<=0?"$0":n>=1e6?"$"+(n/1e6).toFixed(2)+"M":n>=1e3?"$"+(n/1e3).toFixed(1)+"k":"$"+Number(n).toFixed(2);
+const fmt=n=>n==null||isNaN(n)?"—":n<=0?"$0.00":n>=1e6?"$"+(n/1e6).toFixed(2)+"M":n>=1e3?"$"+(n/1e3).toFixed(2)+"K":"$"+Number(n).toFixed(2);
 const short=a=>a?a.slice(0,6)+"…"+a.slice(-4):"—";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ago=iso=>{if(!iso)return"—";const s=Math.max(0,(Date.now()-new Date(iso))/1e3);return s<90?"just now":s<3600?Math.round(s/60)+"m ago":s<86400?Math.round(s/3600)+"h ago":Math.round(s/86400)+"d ago"};

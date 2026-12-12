@@ -1,11 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MugentClank Analyze — know your clanker</title>
+<link rel="icon" type="image/png" href="https://raspy-term-16e0.mugentclank.workers.dev/favicon.png">
+<title>Analyze · MugentClank</title>
 <meta name="description" content="Paste any Base address: token analysis or wallet deploy history with MugentClank Trust Score. How many times has this creator deployed?">
-<meta property="og:title" content="MugentClank Analyze — know your clanker">
+<meta property="og:title" content="Analyze · MugentClank">
 <meta property="og:description" content="Token + wallet analysis for Clanker on Base: deploy history, Trust Score, market data.">
 <meta property="og:image" content="https://raspy-term-16e0.mugentclank.workers.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MugentClank">
+<meta property="og:url" content="https://raspy-term-16e0.mugentclank.workers.dev/analyze">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:site" content="@mugentclank">
+<meta name="twitter:title" content="Analyze · MugentClank">
+<meta name="twitter:description" content="Token + wallet analysis for Clanker on Base: deploy history, Trust Score, market data.">
+<meta name="twitter:image" content="https://raspy-term-16e0.mugentclank.workers.dev/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +52,7 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:rgba(47,107,255,.07
 .err{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.45);color:#fda4af;border-radius:14px;padding:16px;margin:16px 0;line-height:1.6}
 footer{color:#6f7b98;font-size:12.5px;line-height:1.75;margin-top:28px}
 @media(max-width:560px){th:nth-child(4),td:nth-child(4){display:none}}
-</style></head><body><div class="wrap">
+.skel{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:10px}.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);animation:skel 1.3s infinite}@keyframes skel{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.skel-row{height:52px;margin:10px 0}.skel-card{height:150px}.skel-line{height:16px;margin:10px 0}</style></head><body><div class="wrap">
 <a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a>
 <header><a class="logo" href="./">Mugent<span>Clank</span></a><nav style="display:flex;gap:4px;flex-wrap:wrap"><a href="leaderboard" style="font-size:13.5px;font-weight:600;color:#9aa6c2;padding:9px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;">Leaderboard</a><a href="latest" style="font-size:13.5px;font-weight:600;color:#9aa6c2;padding:9px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;">Latest launches</a><a href="analyze" style="font-size:13.5px;font-weight:600;color:#fff;padding:9px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;background:rgba(0,82,255,.28)">Analyze</a><a href="trending" style="font-size:13.5px;font-weight:600;color:#9aa6c2;padding:9px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;">Trending</a><a href="how-it-works" style="font-size:13.5px;font-weight:600;color:#9aa6c2;padding:9px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;">How it works</a></nav></header>
 <h1>Know your <span>clanker.</span></h1>
@@ -61,7 +71,7 @@ Not financial advice. Trust Score is a reputation signal, not a safety guarantee
 <script>
 const $=id=>document.getElementById(id);
 const API="https://raspy-term-16e0.mugentclank.workers.dev/api/analyze?address=";
-const fmt=n=>n==null?"—":n>=1e6?"$"+(n/1e6).toFixed(2)+"M":n>=1e3?"$"+(n/1e3).toFixed(1)+"k":"$"+Number(n).toFixed(2);
+const fmt=n=>n==null||isNaN(n)?"—":n<=0?"$0.00":n>=1e6?"$"+(n/1e6).toFixed(2)+"M":n>=1e3?"$"+(n/1e3).toFixed(2)+"K":"$"+Number(n).toFixed(2);
 const short=a=>a?a.slice(0,6)+"…"+a.slice(-4):"—";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const age=iso=>{if(!iso)return"—";const d=(Date.now()-new Date(iso))/864e5;return d<1?Math.max(1,Math.round(d*24))+"h ago":d<60?Math.round(d)+"d ago":(d/30.4).toFixed(1)+"mo ago"};
@@ -86,7 +96,7 @@ function creatorCard(c,title){
 }
 function tokenTable(tokens,title){
  if(!tokens||!tokens.length)return"";
- const rows=tokens.map(t=>`<tr class="clickable" data-a="${t.token}"><td><b>$${esc(t.symbol)}</b><br><span style="color:#9aa6c2">${esc((t.name||"").slice(0,26))}</span></td><td>${fmt(t.marketCap)}</td><td>${fmt(t.vol24h)}</td><td>${t.holders==null?"—":t.holders.toLocaleString()}</td><td>${date(t.createdAt)}</td></tr>`).join("");
+ const rows=tokens.map(t=>`<tr class="clickable" data-a="${t.token}"><td><b>$${esc(t.symbol)}</b><br><span style="color:#9aa6c2">${esc((t.name||"").slice(0,26))}</span></td><td>${fmt(t.marketCap)}</td><td>${fmt(t.vol24h)}</td><td>${t.holders==null?"—":t.holders.toLocaleString("en-US")}</td><td>${date(t.createdAt)}</td></tr>`).join("");
  return `<div class="card"><h3>${title}</h3><table><thead><tr><th>Token</th><th>Mcap</th><th>Vol 24h</th><th>Holders</th><th>Launched</th></tr></thead><tbody>${rows}</tbody></table><div class="hint" style="margin-top:10px">Tap a token to analyze it.</div></div>`;
 }
 async function analyze(a){
@@ -94,7 +104,7 @@ async function analyze(a){
  if(!/^0x[0-9a-fA-F]{40}$/.test(a)){$("out").innerHTML=`<div class="err">That doesn't look like a Base address. Paste a full 0x… address (42 characters).</div>`;return}
  $("addr").value=a;
  history.replaceState(null,"","?address="+a);
- $("go").disabled=true;$("out").innerHTML=`<div class="card">Analyzing ${short(a)} on Base…</div>`;
+ $("go").disabled=true;$("out").innerHTML=`<div class="card" aria-label="Analyzing"><div class="skel skel-line" style="width:45%"></div><div class="skel skel-row"></div><div class="skel skel-row"></div><p class="muted" style="margin:8px 0 0">Analyzing ${short(a)} on Base…</p></div>`;
  try{
   const r=await fetch(API+a+"&t="+Date.now(),{cache:"no-store"});
   const d=await r.json();
@@ -108,7 +118,7 @@ async function analyze(a){
    <div class="grid">
     <div class="stat"><small>Market cap</small><b>${fmt(t.marketCap)}</b></div>
     <div class="stat"><small>Volume 24h</small><b>${fmt(t.vol24h)}</b></div>
-    <div class="stat"><small>Holders</small><b>${t.holders==null?"—":t.holders.toLocaleString()}</b></div>
+    <div class="stat"><small>Holders</small><b>${t.holders==null?"—":t.holders.toLocaleString("en-US")}</b></div>
     <div class="stat"><small>Price</small><b>${t.priceUsd?"$"+Number(t.priceUsd).toPrecision(3):"—"}</b></div>
     <div class="stat"><small>Creator deploys</small><b>${d.creator?d.creator.launches+"×":"—"}</b></div>
    </div>
