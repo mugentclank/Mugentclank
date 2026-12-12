@@ -21,7 +21,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#060913;color:#f2f5ff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#2f6bff;text-decoration:none}.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
-.brandrow{display:flex;align-items:center;gap:10px;flex:none}.backbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 13px;border:1px solid rgba(47,107,255,.45);background:rgba(0,82,255,.12);color:#dbe7ff;border-radius:999px;font-weight:700;font-size:13.5px;white-space:nowrap}
+nav{align-items:center}.backbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 13px;border:1px solid rgba(47,107,255,.45);background:rgba(0,82,255,.12);color:#dbe7ff;border-radius:999px;font-weight:700;font-size:13.5px;white-space:nowrap;margin-right:4px}
 .backbtn:hover{background:rgba(0,82,255,.24);color:#fff}.backbtn:active{background:rgba(0,82,255,.32)}@media(max-width:480px){.backbtn{padding:8px 10px}.logo{font-size:17px}header{gap:8px}}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;margin:0 -16px 14px;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:rgba(6,9,19,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
 .logo{font-weight:900;font-size:19px;color:#f2f5ff}.logo span{color:#2f6bff}
@@ -61,7 +61,7 @@ th{color:#9aa6c2;font-size:11px;letter-spacing:.06em;text-transform:uppercase}td
 footer{color:#6f7b98;font-size:12.5px;line-height:1.75;margin-top:28px}
 @media(max-width:1024px){th.hide,td.hide{display:none}table{font-size:12.5px}th,td{padding:9px 5px}}
 .skel{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:10px}.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);animation:skel 1.3s infinite}@keyframes skel{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.skel-row{height:52px;margin:10px 0}.skel-card{height:150px}.skel-line{height:16px;margin:10px 0}html,body{overflow-x:clip}img{max-width:100%}</style></head><body><div class="wrap">
-<header><div class="brandrow"><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a class="logo" href="./">Mugent<span>Clank</span></a></div><nav><a href="leaderboard">Leaderboard</a><a href="latest" class=active>Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
+<header><a class="logo" href="./">Mugent<span>Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard">Leaderboard</a><a href="latest" class=active>Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Latest Clanker <span>launches.</span></h1>
 <p class="sub">Fresh off the factory — the newest tokens on Clanker, straight from the live feed. Tap a card to analyze the token and its creator.</p>
 <div><span class="chip" id="chipUpdated">Updating…</span></div>
