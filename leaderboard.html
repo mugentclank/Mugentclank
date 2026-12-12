@@ -75,6 +75,54 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  h2{font-size:22px}
  .wrap{padding:14px 14px 48px}
 }
+
+/* mobile-compact-20261212b */
+@media(max-width:640px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body{font-size:14px;line-height:1.45}
+ .wrap{padding-left:14px!important;padding-right:14px!important}
+ header{padding-top:6px!important;padding-bottom:6px!important;margin-bottom:8px!important}
+ header nav a,nav a{font-size:13px!important;padding:6px 9px!important;min-height:34px!important}
+ .logo{font-size:17px!important}
+ h1{font-size:27px!important;line-height:1.08!important;margin:8px 0 6px!important}
+ h2{font-size:21px!important;line-height:1.15!important}
+ section{padding:20px 0!important}
+ .card{padding:14px!important}
+ footer{padding:18px 0 28px!important;font-size:12.5px}
+}
+
+/* mobile-compact-20261212b leaderboard list */
+@media(max-width:640px){
+ .sub{font-size:13px!important;line-height:1.45;margin:0 0 8px!important}
+ .controls{gap:8px!important;margin-bottom:10px!important}
+ .controls select{min-height:40px!important;font-size:13.5px!important}
+ .card{padding:8px 10px!important}
+ .tablewrap{overflow:visible!important}
+ table,tbody{display:block;width:100%}
+ thead,colgroup{display:none!important}
+ tbody tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;grid-template-areas:"rank creator score status" "rank vol mcap holders";column-gap:8px;row-gap:2px;align-items:center;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+ tbody td{display:block;padding:0!important;border:0!important;font-size:12.5px!important;white-space:nowrap}
+ td.rank{grid-area:rank;font-size:12px!important;color:#6f7b98}
+ td.creator{grid-area:creator;min-width:0;overflow:hidden}
+ td.creator a{display:block;font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ td.creator small{display:block;font-size:11px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ td.addr{display:none!important}
+ tbody td:nth-child(4){grid-area:score}
+ tbody td:nth-child(5){display:none!important}
+ tbody td:nth-child(6){grid-area:vol;color:#9aa6c2}
+ tbody td:nth-child(6)::before{content:"Vol ";color:#6f7b98;font-size:11px}
+ tbody td:nth-child(7){grid-area:mcap;color:#9aa6c2;text-align:right}
+ tbody td:nth-child(7)::before{content:"Mcap ";color:#6f7b98;font-size:11px}
+ tbody td:nth-child(8){grid-area:holders;color:#9aa6c2;text-align:right}
+ tbody td:nth-child(8)::after{content:" holders";color:#6f7b98;font-size:11px}
+ tbody td:nth-child(9){grid-area:status}
+ .scorecell{gap:2px!important}
+ .scorecell b{font-size:15px!important;min-width:0!important}
+ .scorecell .mini{display:none!important}
+ .scorecell span{font-size:11px;color:#6f7b98}
+ .pill{padding:3px 7px!important;font-size:10.5px!important}
+ .showall{min-height:42px!important;font-size:13.5px!important}
+}
 </style></head><body><div class="wrap">
 <header><a class="logo" href="./">Mugent<span>Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard" class=active>Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Top creators <span>on Base.</span></h1>
