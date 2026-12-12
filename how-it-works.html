@@ -311,6 +311,34 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .showall{width:100%!important;min-height:44px!important;border-radius:12px!important;font-weight:700!important}
 }
 </style>
+<style id="mc-mobile-search-fix">
+/* mc-mobile-search-fix: undo v2 flex-on-form regression, zero horizontal overflow <=900px */
+@media(max-width:900px){
+ *,*::before,*::after{box-sizing:border-box!important}
+ html,body{max-width:100%!important;overflow-x:hidden!important}
+ .wrap,main,header,footer,section{max-width:100%!important;min-width:0!important}
+ .hero,.lead,.sub,p,h1,h2{max-width:100%!important;overflow-wrap:break-word!important}
+ /* app bar: X handle fits whole */
+ header .xlink{width:auto!important;max-width:46vw!important;height:34px!important;padding:0 10px!important;gap:5px!important;white-space:nowrap!important}
+ header .xlink span{font-size:12px!important;font-weight:700!important;white-space:nowrap!important}
+ .logo{max-width:52vw!important;min-width:0!important;white-space:nowrap!important}
+ /* hero search: form is block, inner .box is the one compact row */
+ .addr-search{display:block!important;width:100%!important;max-width:100%!important;background:transparent!important;border:0!important;padding:0!important}
+ .addr-search .box{display:flex!important;align-items:center!important;gap:6px!important;width:100%!important;max-width:100%!important;height:52px!important;background:var(--mc-panel,#0d1526)!important;border:1px solid var(--mc-line,rgba(255,255,255,.08))!important;border-radius:14px!important;padding:4px!important}
+ .addr-search input{flex:1 1 auto!important;min-width:0!important;width:auto!important;height:44px!important;min-height:44px!important;max-height:44px!important;align-self:center!important}
+ .addr-search button{flex:0 0 auto!important;height:44px!important;min-height:44px!important;max-height:44px!important;align-self:center!important;padding:0 16px!important;white-space:nowrap!important}
+ .addr-hint{display:block;width:100%!important;max-width:100%!important;margin-top:8px!important;font-size:12.5px!important;line-height:1.45!important;overflow-wrap:break-word!important}
+ /* analyze search: same compact row */
+ .search{display:flex!important;align-items:center!important;gap:6px!important;width:100%!important;max-width:100%!important}
+ .search input{flex:1 1 auto!important;min-width:0!important;width:auto!important;height:46px!important;min-height:46px!important;max-height:46px!important}
+ .search button{flex:0 0 auto!important;height:46px!important;min-height:46px!important;max-height:46px!important;align-self:center!important;padding:0 16px!important;white-space:nowrap!important}
+ .controls{max-width:100%!important;min-width:0!important}
+ .controls .search{flex:1 1 100%!important}
+ .stats,.stat{min-width:0!important}
+ .stat span{overflow-wrap:break-word!important}
+ img,svg,table{max-width:100%!important}
+}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works" class=active>How it works</a></nav></header>
 <h1>Reputation, <span>made legible.</span></h1>
