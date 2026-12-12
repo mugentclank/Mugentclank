@@ -331,6 +331,49 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  img,svg,table{max-width:100%!important}
 }
 </style>
+<style id="mc-desktop-polish">
+/* mc-desktop-polish 2026-12-12: desktop >900px balance + spacing, mobile untouched */
+@media(min-width:901px){
+ /* consistent content width + section rhythm */
+ .wrap{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;
+  padding-left:24px!important;padding-right:24px!important}
+ section{padding:44px 0!important}
+ footer{padding:32px 0 36px!important}
+ header .nav{height:60px!important}
+ /* hero: two columns aligned at the top, balanced widths */
+ .hero{padding:40px 0 20px!important}
+ .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;gap:36px!important;
+  align-items:start!important;margin-top:0!important}
+ .hero-grid>*{min-width:0!important}
+ .eyebrow{margin-top:2px!important}
+ h1{margin:16px 0 12px!important}
+ .lead{max-width:560px!important}
+ .addr-search{margin-top:22px!important;max-width:600px!important}
+ .hero-actions{margin-top:18px!important}
+ /* stats strip: short labels, one-two lines, even cells */
+ .stats{margin-top:22px!important;max-width:600px!important}
+ .stat{padding:13px 16px!important;min-width:0!important}
+ .stat b{font-size:22px!important;line-height:1.15!important;font-variant-numeric:tabular-nums!important}
+ .stat span{display:block!important;margin-top:3px!important;font-size:11px!important;
+  letter-spacing:.07em!important;line-height:1.35!important;white-space:nowrap!important}
+ .built-by{margin-top:16px!important;font-size:13px!important;color:var(--muted2)!important}
+ /* top creator card sits level with the headline */
+ .profile{margin-top:2px!important;padding:20px!important}
+ /* live strip: one slim row, not a big block */
+ .caveat{margin-top:20px!important;padding:10px 16px!important;border-radius:14px!important;
+  display:flex!important;align-items:center!important;gap:14px!important;flex-wrap:nowrap!important}
+ .caveat p{flex:1 1 auto!important;min-width:0!important;font-size:13px!important;line-height:1.45!important}
+ .caveat .chips{flex:none!important;flex-wrap:nowrap!important}
+ .chip{white-space:nowrap!important}
+ /* inner pages: heading + content rhythm */
+ main h1{margin-top:6px!important}
+ .sec-head{margin-bottom:18px!important}
+ /* sticky table header must not clip the first row */
+ thead th{top:60px!important;scroll-margin-top:76px!important}
+ .table-card{scroll-margin-top:76px!important}
+ tbody tr:first-child td{padding-top:14px!important}
+}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span>Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze" class="active">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Know your <span>clanker.</span></h1>

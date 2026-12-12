@@ -565,6 +565,49 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  img,svg,table{max-width:100%!important}
 }
 </style>
+<style id="mc-desktop-polish">
+/* mc-desktop-polish 2026-12-12: desktop >900px balance + spacing, mobile untouched */
+@media(min-width:901px){
+ /* consistent content width + section rhythm */
+ .wrap{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;
+  padding-left:24px!important;padding-right:24px!important}
+ section{padding:44px 0!important}
+ footer{padding:32px 0 36px!important}
+ header .nav{height:60px!important}
+ /* hero: two columns aligned at the top, balanced widths */
+ .hero{padding:40px 0 20px!important}
+ .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;gap:36px!important;
+  align-items:start!important;margin-top:0!important}
+ .hero-grid>*{min-width:0!important}
+ .eyebrow{margin-top:2px!important}
+ h1{margin:16px 0 12px!important}
+ .lead{max-width:560px!important}
+ .addr-search{margin-top:22px!important;max-width:600px!important}
+ .hero-actions{margin-top:18px!important}
+ /* stats strip: short labels, one-two lines, even cells */
+ .stats{margin-top:22px!important;max-width:600px!important}
+ .stat{padding:13px 16px!important;min-width:0!important}
+ .stat b{font-size:22px!important;line-height:1.15!important;font-variant-numeric:tabular-nums!important}
+ .stat span{display:block!important;margin-top:3px!important;font-size:11px!important;
+  letter-spacing:.07em!important;line-height:1.35!important;white-space:nowrap!important}
+ .built-by{margin-top:16px!important;font-size:13px!important;color:var(--muted2)!important}
+ /* top creator card sits level with the headline */
+ .profile{margin-top:2px!important;padding:20px!important}
+ /* live strip: one slim row, not a big block */
+ .caveat{margin-top:20px!important;padding:10px 16px!important;border-radius:14px!important;
+  display:flex!important;align-items:center!important;gap:14px!important;flex-wrap:nowrap!important}
+ .caveat p{flex:1 1 auto!important;min-width:0!important;font-size:13px!important;line-height:1.45!important}
+ .caveat .chips{flex:none!important;flex-wrap:nowrap!important}
+ .chip{white-space:nowrap!important}
+ /* inner pages: heading + content rhythm */
+ main h1{margin-top:6px!important}
+ .sec-head{margin-bottom:18px!important}
+ /* sticky table header must not clip the first row */
+ thead th{top:60px!important;scroll-margin-top:76px!important}
+ .table-card{scroll-margin-top:76px!important}
+ tbody tr:first-child td{padding-top:14px!important}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="#"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav class="nav-links"><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a><a class="xlink" href="https://x.com/mugentclank" target="_blank" rel="noopener" aria-label="MugentClank on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@mugentclank</span></a></nav></div></header>
@@ -578,8 +621,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <p class="lead">The onchain reputation layer for Clanker creators on Base. See who's building for real — and who's just launching.</p>
       <form class="addr-search" id="addrForm" autocomplete="off"><div class="box"><input id="addrInput" type="text" inputmode="text" spellcheck="false" placeholder="Paste a creator or token address…" aria-label="Paste a creator or token address"><button type="submit">Analyze</button></div><div class="addr-err" id="addrErr">That doesn't look like a Base address — paste a 0x address (42 characters).</div><div class="addr-hint">Check any Clanker creator or token: deploy history + Trust Score. No login.</div></form>
       <div class="hero-actions"><a class="primary" href="leaderboard">Explore leaderboard →</a><a class="secondary" href="how-it-works">How it works</a></div>
-      <div class="stats"><div class="stat"><b id="statCreators">—</b><span>Creators indexed (live window)</span></div><div class="stat"><b id="statTop">—</b><span>Top Trust Score</span></div><div class="stat"><b id="statScanned">—</b><span>Recent launches scanned</span></div></div>
-      <p style="margin-top:22px;color:var(--muted2);font-size:13.5px">Built by <b style="color:#fff">MugentClank</b> for the Clanker community on Base.</p>
+      <div class="stats"><div class="stat"><b id="statCreators">—</b><span>Creators indexed</span></div><div class="stat"><b id="statTop">—</b><span>Top Trust Score</span></div><div class="stat"><b id="statScanned">—</b><span>Launches scanned</span></div></div>
+      <p class="built-by" style="margin-top:22px;color:var(--muted2);font-size:13.5px">Built by <b style="color:#fff">MugentClank</b> for the Clanker community on Base.</p>
     </div>
     <article class="profile" id="fCard" aria-label="Top creator profile" title="Analyze this creator">
       <div class="profile-top"><div class="label">Top creator · live from Clanker</div><span class="pill builder" id="fPill">Loading…</span></div>
@@ -590,7 +633,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div class="f-link">Analyze this creator →</div>
     </article>
   </div>
-  <div class="caveat"><p><b>Live Clanker activity</b> — this page reads Clanker's public API feed directly. Scores are recalculated from the most recent launches every time the data refreshes, so rankings move with the market.</p><div class="chips"><span class="chip blue">● Live data from Clanker</span><span class="chip" id="chipUpdated">Updating…</span></div></div>
+  <div class="caveat"><p><b>Live Clanker activity</b> — scores recalculate from the latest launches on every refresh, so rankings move with the market.</p><div class="chips"><span class="chip blue">● Live data from Clanker</span><span class="chip" id="chipUpdated">Updating…</span></div></div>
 </div>
 
 <section id="leaderboard"><div class="wrap">
