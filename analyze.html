@@ -78,7 +78,7 @@ const date=iso=>iso?new Date(iso).toISOString().slice(0,10):"—";
 function creatorCard(c,title){
  if(!c)return"";
  const rank=c.rank?` · Rank #${c.rank} on MugentClank`:"";
- const known=c.rank?`<span class="pill good">Indexed creator</span>`:`<span class="pill warn">Not in MugentClank top 50</span>`;
+ const known=c.rank?`<span class="pill good">Indexed creator</span>`:`<span class="pill warn">Not in MugentClank top 100</span>`;
  return `<div class="card"><h3>${title}</h3>
  <h2>${c.handle?esc(c.handle):short(c.address)}</h2>
  <div class="mono"><a href="https://basescan.org/address/${c.address}" target="_blank" rel="noopener">${c.address}</a></div>
@@ -122,7 +122,7 @@ async function analyze(a){
     <div class="stat"><small>Creator deploys</small><b>${d.creator?d.creator.launches+"×":"—"}</b></div>
    </div>
    ${d.creator&&d.creator.launches>=10?`<div class="hint">⚠️ Serial deployer: this creator has launched ${d.creator.launches} tokens. Check the track record below before trusting this one.</div>`:""}
-   ${d.creator&&!d.creator.rank?`<div class="hint">Creator is not in the MugentClank top 50 — treat name/handle claims with care and verify the contract.</div>`:""}
+   ${d.creator&&!d.creator.rank?`<div class="hint">Creator is not in the MugentClank top 100 — treat name/handle claims with care and verify the contract.</div>`:""}
    </div>`;
    h+=creatorCard(d.creator,"Creator reputation");
    h+=tokenTable(d.creatorTokens,"Other tokens by this creator");
