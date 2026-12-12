@@ -480,6 +480,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .stbadge{font-size:9px!important;padding:2px 6px!important}
 }
 </style>
+<style id="mc-latest-by-v4">
+/* mc-latest-by-v4: By (launch source) first, then Trust Score, Vol, Holders, Mcap, Liquidity */
+.fnums{grid-template-columns:92px 104px 88px 64px 88px 88px!important;gap:14px!important}
+.srcbadge{display:inline-block;margin-top:2px;font-size:10.5px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:3px 9px;border:1px solid rgba(255,255,255,.16);color:#dbe6ff;background:rgba(255,255,255,.04);white-space:nowrap}
+.srcbadge.src-x{color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.1)}
+.srcbadge.src-clanker{color:#7aa5ff;border-color:rgba(47,107,255,.55);background:rgba(0,82,255,.14)}
+.srcbadge.src-farcaster{color:#c4b5fd;border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.14)}
+.srcuser{display:block;margin-top:3px;font-size:10px!important;color:#7d8aa8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px;text-transform:none!important;letter-spacing:0!important}
+@media(min-width:901px) and (max-width:1150px){
+ .fmain{flex-basis:200px!important}
+ .fnums{grid-template-columns:82px 96px 78px 56px 80px 80px!important;gap:10px!important}
+}
+@media(max-width:900px){
+ .fnums{grid-template-columns:.95fr 1.15fr .7fr .55fr .7fr .8fr!important;gap:7px!important}
+ .srcbadge{font-size:9px;padding:2px 6px}
+ .srcuser{max-width:70px;font-size:9px!important}
+}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="homebtn" href="./" aria-label="Home" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Home</a><a href="leaderboard">Creator Rankings</a><a href="latest" class=active>New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>New Clanker <span>launches.</span></h1>
@@ -531,12 +549,15 @@ function renderFeed(){
     const scoreHtml=score==null
       ?`<div class="fscore st-new"><span>Trust Score</span><b>—</b><span class="stbadge st-new">New creator</span></div>`
       :`<div class="fscore ${stCls}"><span>Trust Score</span><b>${score}<small>/100</small></b><span class="stbadge ${stCls}">${esc(status||"")}${rank?" · #"+rank:""}</span></div>`;
+    const src=t.launchSource||"—";
+    const srcCls="src-"+String(src).toLowerCase().replace(/[^a-z]/g,"");
+    const srcHtml=`<div class="fsrc"><span>By</span><span class="srcbadge ${srcCls}">via ${esc(src)}</span>${t.launchSourceUser?`<span class="srcuser">${esc(t.launchSourceUser)}</span>`:""}</div>`;
     const subBits=[t.creator?`by <span class="mono">${short(t.creator)}</span>`:"",`launched ${ago(t.createdAt)}`,launches?launches+(launches===1?" launch":" launches"):""].filter(Boolean).join(" · ");
     return `<a class="frow" href="analyze?address=${esc(t.token)}">
     <span class="fava">${t.img?`<img src="${esc(t.img)}" alt="" loading="lazy" onerror="this.remove()">`:esc((t.symbol||t.name||"?").charAt(0).toUpperCase())}</span>
     <span class="fmain"><span class="fname">${esc(t.name||t.symbol)} <span class="sym">$${esc(t.symbol)}</span>${t.verified?'<span class="vbadge">✓ Verified</span>':""}</span>
     <span class="fsub">${subBits}</span></span>
-    <span class="fnums">${scoreHtml}<div><span>Vol 24h</span><b>${fmt(t.vol24h)}</b></div><div class="fhold"><span>Holders</span><b>${t.holders?Number(t.holders).toLocaleString("en-US"):"—"}</b></div><div><span>Mcap</span><b>${fmt(t.marketCap)}</b></div><div><span>Liquidity</span><b>${fmt(t.liquidityUsd)}</b></div></span>
+    <span class="fnums">${srcHtml}${scoreHtml}<div><span>Vol 24h</span><b>${fmt(t.vol24h)}</b></div><div class="fhold"><span>Holders</span><b>${t.holders?Number(t.holders).toLocaleString("en-US"):"—"}</b></div><div><span>Mcap</span><b>${fmt(t.marketCap)}</b></div><div><span>Liquidity</span><b>${fmt(t.liquidityUsd)}</b></div></span>
     </a>`;}).join("");
 }
 document.querySelectorAll(".fchip").forEach(b=>b.addEventListener("click",()=>{
