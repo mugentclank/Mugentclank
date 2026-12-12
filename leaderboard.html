@@ -60,15 +60,17 @@ th{color:#9aa6c2;font-size:11px;letter-spacing:.06em;text-transform:uppercase}td
 .formula{background:#111a33;border:1px solid rgba(47,107,255,.35);border-radius:14px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9;overflow-x:auto;white-space:nowrap}
 footer{color:#6f7b98;font-size:12.5px;line-height:1.75;margin-top:28px}
 .skel{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:10px}.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);animation:skel 1.3s infinite}@keyframes skel{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.skel-row{height:52px;margin:10px 0}.skel-card{height:150px}.skel-line{height:16px;margin:10px 0}html,body{overflow-x:clip}img{max-width:100%}.tablewrap{overflow-x:auto}table{table-layout:fixed;min-width:0}col.c-rank{width:34px}col.c-creator{width:21%}col.c-addr{width:11%}col.c-score{width:17%}col.c-launch{width:8%}col.c-vol{width:11%}col.c-mcap{width:11%}col.c-holders{width:8%}col.c-status{width:11%}thead th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6f7b98;font-weight:800;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.08);padding:12px 6px;text-align:right;white-space:nowrap}thead th:first-child,thead th:nth-child(2){text-align:left}tbody td{padding:12px 6px;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tbody td:first-child,tbody td:nth-child(2){text-align:left}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:rgba(255,255,255,.02)}td.rank{font-family:'JetBrains Mono',monospace;color:#9aa6c2;font-weight:600}td.creator{font-weight:700;white-space:normal;word-break:break-word}td.creator a{color:#f2f5ff}td.creator a:hover{color:#2f6bff}td.creator small{display:block;color:#6f7b98;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500;margin-top:2px;white-space:nowrap}td.addr{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#9aa6c2;white-space:nowrap}.scorecell{display:flex;align-items:center;gap:8px;justify-content:flex-end}.scorecell b{font-size:15px;min-width:24px;text-align:right}.scorecell .mini{flex:1;height:6px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;min-width:34px}.scorecell .mini i{display:block;height:100%;background:#0052FF}.scorecell span{color:#6f7b98;font-size:11.5px}.pill{padding:6px 10px;font-size:12px;font-weight:800}.pill.trusted{background:rgba(34,197,94,.15);color:#4ade80;border-color:rgba(34,197,94,.35)}.pill.builder{background:rgba(0,82,255,.16);color:#7aa2ff;border-color:rgba(0,82,255,.4)}.pill.risky{background:rgba(245,158,11,.14);color:#fbbf24;border-color:rgba(245,158,11,.35)}@media(max-width:1024px){.card{padding:16px 10px}thead th{font-size:10px;letter-spacing:.05em;padding:10px 4px}tbody td{font-size:12.5px;padding:10px 4px}td.creator small{font-size:10.5px}td.addr{font-size:10.5px}.scorecell{gap:5px}.scorecell b{font-size:13.5px;min-width:20px}.scorecell .mini{min-width:22px}.pill{padding:4px 7px;font-size:11px}}
-</style></head><body><div class="wrap">
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.controls label{color:#9aa6c2;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px}.controls select{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#111a33;color:#fff;padding:0 10px;font-size:14px}.controls .chk input{width:18px;height:18px;accent-color:#0052FF}.search{flex:1;min-width:200px;max-width:360px}.search input{width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#111a33;color:#fff;padding:0 16px;font-size:15px;outline:none}.search input:focus{border-color:#2f6bff}.empty{color:#9aa6c2;padding:18px 4px;display:none}</style></head><body><div class="wrap">
 <a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a>
 <header><a class="logo" href="./">Mugent<span>Clank</span></a><nav><a href="leaderboard" class=active>Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Top creators <span>on Base.</span></h1>
 <p class="sub">Live profiles ranked by the signals Clanker reports — Trust Score, launch count, volume, market cap and holders, auto-refreshed every 20 seconds.</p>
 <div><span class="chip" id="chipUpdated">Updating…</span></div>
 <div class="card"><h3 id="lbSub">Top creators · live window</h3>
+<div class="controls"><div class="search"><input id="search" type="search" placeholder="Search creator, address, or status…" aria-label="Search leaderboard"></div><label>Sort by <select id="sortSel"><option value="score">Trust Score</option><option value="vol24h">24h Volume</option><option value="bestMcap">Best Mcap</option><option value="holders">Holders</option><option value="launches">Launches</option></select></label><label class="chk"><input type="checkbox" id="trustedOnly"> Trusted only</label></div>
 <div class="tablewrap"><table><colgroup><col class="c-rank"><col class="c-creator"><col class="c-addr"><col class="c-score"><col class="c-launch"><col class="c-vol"><col class="c-mcap"><col class="c-holders"><col class="c-status"></colgroup><thead><tr><th>#</th><th>Creator</th><th>Address</th><th>Trust Score</th><th>Launches</th><th>24h Volume</th><th>Best Mcap</th><th>Holders</th><th>Status</th></tr></thead>
 <tbody id="rows"><tr><td colspan="9" aria-label="Loading live data"><div class="skel skel-row" aria-hidden="true"></div><div class="skel skel-row" aria-hidden="true"></div><div class="skel skel-row" aria-hidden="true"></div><div class="skel skel-row" aria-hidden="true"></div><div class="skel skel-row" aria-hidden="true"></div><div class="skel skel-row" aria-hidden="true"></div></td></tr></tbody></table></div>
+<div class="empty" id="empty">No creators match your search. Try a handle, address fragment, or status like “Trusted”.</div>
 <p class="muted small" style="margin:12px 0 0">Rebuilt from the most recent Clanker launches (up to 500) each refresh. Launch counts reflect that live window — not lifetime history. Tap a creator to analyze their full deploy record.</p></div>
 <footer><b style="color:#f2f5ff">MugentClank</b> · Trust, Scored on Base<br>
 <span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin:8px 0"><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a><a href="https://x.com/mugentclank" target="_blank" rel="noopener">𝕏 @mugentclank</a></span><br>
@@ -89,12 +91,14 @@ async function fetchLb(){
 }
 function stamp(d){const el=$("chipUpdated");if(el&&d.updatedAt)el.textContent="Updated "+new Date(d.updatedAt).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"2-digit",hour:"numeric",minute:"2-digit",second:"2-digit",timeZoneName:"short"})+" · auto-refresh 20s";}
 
-let firstLoad=true;
-async function load(){
-  try{
-    const d=await fetchLb(); stamp(d);
-    $("lbSub").textContent="Top "+d.creators.length+" creators · "+d.creatorsIndexed+" indexed from the last "+d.scanned+" launches";
-    $("rows").innerHTML=d.creators.map((c,i)=>{
+let firstLoad=true, CREATORS=[], SORT_KEY="score", TRUSTED_ONLY=false, QUERY="";
+function render(){
+  let list=CREATORS.slice();
+  if(TRUSTED_ONLY) list=list.filter(c=>c.status==="Trusted");
+  if(QUERY) list=list.filter(c=>(((c.handle||"")+" "+(c.bestName||"")+" "+c.address+" "+c.status+" "+(c.bestSymbol||"")).toLowerCase().indexOf(QUERY)>-1));
+  list.sort((a,b)=>((b[SORT_KEY]||0)-(a[SORT_KEY]||0))||(b.score-a.score));
+  $("empty").style.display=list.length?"none":"block";
+  $("rows").innerHTML=list.map((c,i)=>{
       const name=c.handle||(c.bestName?c.bestName+" ($"+c.bestSymbol+")":short(c.address));
       return `<tr><td class="rank">${String(i+1).padStart(2,"0")}</td>
       <td class="creator"><a href="analyze?address=${c.address}">${esc(name)}</a><small>${short(c.address)}${c.bestSymbol?" · best: $"+esc(c.bestSymbol):""}</small></td>
@@ -105,9 +109,19 @@ async function load(){
       <td>${c.holders?Number(c.holders).toLocaleString("en-US"):"—"}</td>
       <td><span class="pill ${c.status.toLowerCase()}">${esc(c.status)}</span></td></tr>`;
     }).join("");
+}
+async function load(){
+  try{
+    const d=await fetchLb(); stamp(d);
+    CREATORS=d.creators||[];
+    $("lbSub").textContent="Top "+CREATORS.length+" creators · "+d.creatorsIndexed+" indexed from the last "+d.scanned+" launches";
+    render();
     firstLoad=false;
   }catch(e){ if(firstLoad){$("rows").innerHTML='<tr><td colspan="9" class="muted">Live data unavailable right now — retrying automatically…</td></tr>';} }
 }
+$("search").addEventListener("input",e=>{QUERY=e.target.value.trim().toLowerCase();render();});
+$("sortSel").addEventListener("change",e=>{SORT_KEY=e.target.value;render();});
+$("trustedOnly").addEventListener("change",e=>{TRUSTED_ONLY=e.target.checked;render();});
 load(); setInterval(load, 20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 
