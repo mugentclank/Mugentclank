@@ -53,26 +53,30 @@ h1 em{font-style:normal;color:var(--blue2)}
 .stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
 .stat b{display:block;font-size:24px;letter-spacing:-.02em}
 .stat span{font-size:13px;color:var(--muted2);font-weight:600}
-.profile{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.profile{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);cursor:pointer;transition:border-color .15s}
+.profile:hover{border-color:rgba(0,82,255,.55)}
+.f-head{display:flex;align-items:center;gap:12px;margin-top:14px;min-width:0}
+.f-head .who{min-width:0;flex:1}
+.f-link{margin-top:14px;font-size:13.5px;font-weight:800;color:var(--blue2)}
 .profile-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);font-weight:800}
-.avatar{width:56px;height:56px;border-radius:16px;background:var(--blue);display:grid;place-items:center;font-weight:900;font-size:22px;overflow:hidden}
+.avatar{width:46px;height:46px;flex:none;border-radius:14px;background:var(--blue);display:grid;place-items:center;font-weight:900;font-size:19px;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.handle{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:14px}
-.sub{color:var(--muted);font-size:14px;margin-top:3px}
+.handle{font-size:19px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
 .pill.trusted{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.35)}
 .pill.builder{background:rgba(0,82,255,.16);color:#7aa2ff;border:1px solid rgba(0,82,255,.4)}
 .pill.risky{background:rgba(245,158,11,.14);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
-.score-row{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.score-row{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .score{font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1}
 .score small{font-size:18px;color:var(--muted2);font-weight:700}
 .bar{height:8px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-top:14px}
 .bar i{display:block;height:100%;background:var(--blue);border-radius:999px}
-.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.meta{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px}
-.meta span{font-size:12px;color:var(--muted2);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.meta b{display:block;font-size:17px;margin-top:6px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.meta{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.meta span{font-size:10.5px;color:var(--muted2);font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.meta b{display:block;font-size:16px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quote{margin-top:18px;font-weight:700;font-size:15px}
 .quote span{color:var(--muted);font-weight:500}
 .caveat{margin:28px 0 0;background:#0b1120;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
@@ -154,7 +158,7 @@ h2{font-size:clamp(30px,4.5vw,44px);letter-spacing:-.035em;line-height:1.05;marg
 footer{border-top:1px solid var(--line);padding:36px 0 40px;color:var(--muted2);font-size:14px;line-height:1.6}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.steps,.features,.latest-grid{grid-template-columns:1fr 1fr}.thead{display:none}.row{grid-template-columns:36px 1fr auto;grid-template-areas:"rank creator status" "rank score score" "rank meta meta";row-gap:8px;padding:16px}.rank{grid-area:rank}.creator{grid-area:creator}.scorecell{grid-area:score}.launches{grid-area:meta}.vol{display:none}.mcap{grid-area:meta;justify-self:end}.holders{grid-area:meta;justify-self:center}.statuscell{grid-area:status}.addr-col{display:none}}
-@media(max-width:640px){.steps,.features,.latest-grid{grid-template-columns:1fr}.nav-links a:not(.btn){display:none}header .nav-links a.xlink{display:inline-flex}.hero{padding-top:40px}.meta-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.steps,.features,.latest-grid{grid-template-columns:1fr}.nav-links a:not(.btn){display:none}header .nav-links a.xlink{display:inline-flex}.hero{padding-top:40px}.meta-grid{grid-template-columns:1fr 1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 /* --- home polish 2026-12-12: compact hero, address search, mobile cards --- */
@@ -204,7 +208,7 @@ section{padding:48px 0}
 .skel{position:relative;overflow:hidden;background:rgba(255,255,255,.06);border-radius:10px}.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);animation:skel 1.3s infinite}@keyframes skel{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.skel-row{height:52px;margin:10px 0}.skel-card{height:150px}.skel-line{height:16px;margin:10px 0}html,body{overflow-x:clip}img{max-width:100%}</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="#"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav class="nav-links"><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a><a class="xlink" href="https://x.com/mugentclank" target="_blank" rel="noopener" aria-label="MugentClank on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@mugentclank</span></a><a class="btn" href="leaderboard">Explore creators</a></nav></div></header>
+<header><div class="wrap nav"><a class="logo" href="#"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav class="nav-links"><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a><a class="xlink" href="https://x.com/mugentclank" target="_blank" rel="noopener" aria-label="MugentClank on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@mugentclank</span></a></nav></div></header>
 
 <main>
 <div class="wrap hero">
@@ -218,13 +222,13 @@ section{padding:48px 0}
       <div class="stats"><div class="stat"><b id="statCreators">…</b><span>Creators indexed (live window)</span></div><div class="stat"><b id="statTop">…</b><span>Top Trust Score</span></div><div class="stat"><b id="statScanned">…</b><span>Recent launches scanned</span></div></div>
       <p style="margin-top:22px;color:var(--muted2);font-size:13.5px">Built by <b style="color:#fff">MugentClank</b> for the Clanker community on Base.</p>
     </div>
-    <article class="profile" aria-label="Featured creator profile">
-      <div class="profile-top"><div><div class="label">Top creator · live from Clanker</div><div class="avatar" id="fAvatar" style="margin-top:14px">?</div></div><span class="pill builder" id="fPill">Loading…</span></div>
-      <div class="handle" id="fHandle">Loading live data…</div><div class="sub" id="fSub">Fetching the latest Clanker feed</div>
+    <article class="profile" id="fCard" aria-label="Top creator profile" title="Analyze this creator">
+      <div class="profile-top"><div class="label">Top creator · live from Clanker</div><span class="pill builder" id="fPill">Loading…</span></div>
+      <div class="f-head"><div class="avatar" id="fAvatar">?</div><div class="who"><div class="handle" id="fHandle">Loading live data…</div><div class="sub" id="fSub">Fetching the latest Clanker feed</div></div></div>
       <div class="score-row"><div><div class="label">Trust Score</div><div class="score"><span id="fScore">–</span><small>/100</small></div></div><div style="text-align:right"><div class="label">Status</div><div style="font-weight:800;margin-top:8px" id="fStatus">—</div></div></div>
       <div class="bar"><i id="fBar" style="width:0%"></i></div>
-      <div class="meta-grid"><div class="meta"><span>24h volume</span><b id="fVol">—</b></div><div class="meta"><span>Launches (window)</span><b id="fLaunches">—</b></div></div>
-      <p class="quote" id="fQuote">Track record, not hype<br><span>Ranked #1 in the current live window</span></p>
+      <div class="meta-grid"><div class="meta"><span>24h Volume</span><b id="fVol">—</b></div><div class="meta"><span>Best Mcap</span><b id="fMcap">—</b></div><div class="meta"><span>Holders</span><b id="fHolders">—</b></div></div>
+      <div class="f-link">Analyze this creator →</div>
     </article>
   </div>
   <div class="caveat"><p><b>Live Clanker activity</b> — this page reads Clanker's public API feed directly. Scores are recalculated from the most recent launches every time the data refreshes, so rankings move with the market.</p><div class="chips"><span class="chip blue">● Live data from Clanker</span><span class="chip" id="chipUpdated">Updating…</span></div></div>
@@ -332,7 +336,7 @@ function renderFeatured(c){
   var name = nameOf(c);
   document.getElementById('fAvatar').textContent = (name.replace('@','').charAt(0) || '?').toUpperCase();
   document.getElementById('fHandle').textContent = name;
-  document.getElementById('fSub').textContent = c.bestToken ? shortAddr(c.address)+' · best token $'+c.bestSymbol+' · '+fmtMoney(c.bestMcap)+' mcap · '+c.holders+' holders' : shortAddr(c.address)+' · Snapshot · 15 Nov 2026';
+  document.getElementById('fSub').textContent = c.bestToken ? shortAddr(c.address)+' · best $'+c.bestSymbol+' · '+(c.launches===1?'1 launch':c.launches+' launches') : shortAddr(c.address);
   var p = document.getElementById('fPill');
   p.textContent = '● '+c.status;
   p.className = 'pill '+(c.status==='Trusted'?'trusted':c.status==='Builder'?'builder':'risky');
@@ -340,8 +344,9 @@ function renderFeatured(c){
   document.getElementById('fStatus').textContent = c.status+' creator';
   document.getElementById('fBar').style.width = c.score+'%';
   document.getElementById('fVol').textContent = c.volText || fmtMoney(c.vol24h);
-  document.getElementById('fLaunches').textContent = c.launches;
-  document.getElementById('fQuote').innerHTML = c.bestToken ? 'Best token: <a href="https://www.clanker.world/clanker/'+esc(c.bestToken)+'" target="_blank" rel="noopener" style="text-decoration:underline">$'+esc(c.bestSymbol)+' on Clanker</a><br><span>Track record, not hype</span>' : 'Observed in recent launches<br><span>Track record, not hype</span>';
+  document.getElementById('fMcap').textContent = c.bestMcap ? fmtMoney(c.bestMcap) : '—';
+  document.getElementById('fHolders').textContent = c.holders ? Number(c.holders).toLocaleString('en-US') : '—';
+  document.getElementById('fCard').onclick = function(){ location.href = 'analyze?address=' + c.address; };
 }
 
 
