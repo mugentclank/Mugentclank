@@ -659,6 +659,41 @@ tbody tr:first-child td{padding-top:14px!important}
  .scorecell span{display:block!important;white-space:nowrap!important}
 }
 </style>
+<style id="mc-rankings-fulltable-v5">
+/* mc-rankings-fulltable-v5 2026-12-13: Creator Rankings = full 9-column table
+   exactly like home Top 10 (# / Creator / Address / Trust Score number+bar /100
+   / Launches / 24H Volume / Best Mcap / Holders / Status) at EVERY width.
+   No column is ever hidden and no list layout discards columns; when narrow
+   the table scrolls horizontally inside .tablewrap. Last in head + !important
+   beats every earlier list/column-hiding override. */
+.card .tablewrap{overflow-x:auto!important;overflow-y:hidden!important;max-width:100%!important;-webkit-overflow-scrolling:touch!important}
+.card table{display:table!important;table-layout:fixed!important;width:100%!important;min-width:1000px!important;max-width:none!important;border-collapse:collapse!important}
+.card colgroup{display:table-column-group!important}
+.card thead{display:table-header-group!important}
+.card tbody{display:table-row-group!important}
+.card thead tr,.card tbody tr{display:table-row!important}
+.card thead th,.card tbody td{display:table-cell!important;visibility:visible!important;opacity:1!important;width:auto!important;grid-area:auto!important}
+.card col.c-rank{width:44px!important}.card col.c-creator{width:212px!important}
+.card col.c-addr{width:112px!important}.card col.c-score{width:168px!important}
+.card col.c-launch{width:82px!important}.card col.c-vol{width:112px!important}
+.card col.c-mcap{width:112px!important}.card col.c-holders{width:82px!important}
+.card col.c-status{width:112px!important}
+.card thead th{position:static!important;top:auto!important;padding:12px 8px!important;font-size:10.5px!important;letter-spacing:.06em!important;text-transform:uppercase!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;text-align:right!important}
+.card thead th:nth-child(1),.card thead th:nth-child(2){text-align:left!important}
+.card tbody td{padding:12px 8px!important;font-size:13.5px!important;white-space:nowrap!important;overflow:hidden!important;text-align:right!important;vertical-align:middle!important;font-variant-numeric:tabular-nums!important}
+.card tbody td.rank,.card tbody td.creator{text-align:left!important}
+.card tbody td::before,.card tbody td::after{content:none!important}
+.card td.addr{font-family:'JetBrains Mono',monospace!important;font-size:11.5px!important;color:#9aa6c2!important}
+.card .scorecell{display:flex!important;align-items:center!important;gap:8px!important;justify-content:flex-end!important;min-width:0!important;visibility:visible!important}
+.card .scorecell b{display:block!important;font-size:16px!important;min-width:28px!important;text-align:right!important;font-variant-numeric:tabular-nums!important}
+.card .scorecell .mini{display:block!important;visibility:visible!important;flex:1 1 auto!important;min-width:36px!important;height:6px!important;background:rgba(255,255,255,.08)!important;border-radius:999px!important;overflow:hidden!important}
+.card .scorecell .mini i{display:block!important;height:100%!important;background:linear-gradient(90deg,#0052FF,#38bdf8)!important;border-radius:999px!important}
+.card .scorecell span{display:block!important;color:#6f7b98!important;font-size:12px!important;white-space:nowrap!important}
+.card td.creator .cwrap{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important}
+.card td.creator .cmeta{min-width:0!important;flex:1 1 auto!important}
+.card td.creator a{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.card td.creator small{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard" class=active>Creator Rankings</a><a href="latest">New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Creator <span>Rankings.</span></h1>
@@ -732,11 +767,11 @@ function render(){
       return `<tr><td class="rank${r<=3?" top"+r:""}">${String(r).padStart(2,"0")}</td>
       <td class="creator"><span class="cwrap"><span class="mc-ava" aria-hidden="true">${esc((name||"?").replace(/^@/,"").charAt(0).toUpperCase())}</span><span class="cmeta"><a href="analyze?address=${c.address}">${esc(name)}</a><small>${short(c.address)}${c.bestSymbol?" · best: $"+esc(c.bestSymbol):""}</small></span></span></td>
       <td class="addr">${short(c.address)}</td>
-      <td><div class="scorecell"><b>${c.score}</b><div class="mini"><i style="width:${c.score}%"></i></div><span>/100</span></div></td>
-      <td>${c.launches}</td><td>${fmt(c.vol24h)}</td>
-      <td>${c.bestMcap?fmt(c.bestMcap):"—"}</td>
-      <td>${c.holders?Number(c.holders).toLocaleString("en-US"):"—"}</td>
-      <td><span class="pill ${c.status.toLowerCase()}">${esc(c.status)}</span></td></tr>`;
+      <td class="score"><div class="scorecell"><b>${c.score}</b><div class="mini"><i style="width:${c.score}%"></i></div><span>/100</span></div></td>
+      <td class="launches">${c.launches}</td><td class="vol">${fmt(c.vol24h)}</td>
+      <td class="mcap">${c.bestMcap?fmt(c.bestMcap):"—"}</td>
+      <td class="holders">${c.holders?Number(c.holders).toLocaleString("en-US"):"—"}</td>
+      <td class="status"><span class="pill ${c.status.toLowerCase()}">${esc(c.status)}</span></td></tr>`;
     }).join("");
 }
 async function load(){
