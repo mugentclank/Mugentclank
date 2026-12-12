@@ -508,6 +508,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .srcbadge{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
 .srcuser{max-width:100%!important}
 </style>
+<style id="mc-latest-srcicon-v6">
+/* mc-latest-srcicon-v6: source badge = logo icon + short label, confined to its column */
+.srcbadge{display:inline-flex!important;align-items:center;gap:5px;max-width:100%}
+.srcbadge svg{width:12px;height:12px;flex:0 0 auto;display:block}
+.srcbadge .srclab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="homebtn" href="./" aria-label="Home" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Home</a><a href="leaderboard">Creator Rankings</a><a href="latest" class=active>New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>New Clanker <span>launches.</span></h1>
@@ -534,6 +540,12 @@ async function fetchLb(){
 }
 function stamp(d){const el=$("chipUpdated");if(el&&d.updatedAt)el.textContent="Updated "+new Date(d.updatedAt).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"2-digit",hour:"numeric",minute:"2-digit",second:"2-digit",timeZoneName:"short"})+" · auto-refresh 20s";}
 
+const srcIcon=src=>{const k=String(src||"").toLowerCase();
+ if(k.includes("clanker"))return{label:"Clanker",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0052ff"/><path d="M7 8.5h6.2a3.3 3.3 0 1 1 0 6.6H9.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="16.8" cy="8.2" r="1.7" fill="#fff"/></svg>'};
+ if(k==="x"||k.includes("twitter"))return{label:"X",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.9 3H21l-6.8 7.8L22.2 21h-6.3l-4.9-6.4L5.4 21H2.2l7.3-8.3L2 3h6.4l4.4 5.9L17.9 3Zm-1.1 16.1h1.7L7.6 4.8H5.8l11 14.3Z"/></svg>'};
+ if(k.includes("farcaster")||k.includes("warpcast"))return{label:"Farcaster",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#7c3aed"/><path d="M6 19v-8.2C6 7.6 8.7 5 12 5s6 2.6 6 5.8V19h-3.4v-7.6c0-1.5-1.1-2.6-2.6-2.6s-2.6 1.1-2.6 2.6V19H6Z" fill="#fff"/></svg>'};
+ if(k.includes("direct")||k.includes("contract"))return{label:"Direct",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>'};
+ return{label:src||"—",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg>'};};
 let firstLoad=true, LATEST=[], FILTER="all", CREATORS={};
 const HIGH_VOL=1000;
 function renderFeed(){
@@ -561,7 +573,7 @@ function renderFeed(){
       :`<div class="fscore ${stCls}"><span>Trust Score</span><b>${score}<small>/100</small></b><span class="stbadge ${stCls}">${esc(status||"")}${rank?" · #"+rank:""}</span></div>`;
     const src=t.launchSource||"—";
     const srcCls="src-"+String(src).toLowerCase().replace(/[^a-z]/g,"");
-    const srcHtml=`<div class="fsrc"><span>By</span><span class="srcbadge ${srcCls}">via ${esc(src)}</span>${t.launchSourceUser?`<span class="srcuser">${esc(t.launchSourceUser)}</span>`:""}</div>`;
+    const si=srcIcon(src); const srcHtml=`<div class="fsrc"><span>By</span><span class="srcbadge ${srcCls}" title="Launched via ${esc(src)}">${si.icon}<span class="srclab">${esc(si.label)}</span></span>${t.launchSourceUser?`<span class="srcuser">${esc(t.launchSourceUser)}</span>`:""}</div>`;
     const subBits=[t.creator?`by <span class="mono">${short(t.creator)}</span>`:"",ago(t.createdAt),launches?launches+(launches===1?" launch":" launches"):""].filter(Boolean).join(" · ");
     return `<a class="frow" href="analyze?address=${esc(t.token)}">
     <span class="fava">${t.img?`<img src="${esc(t.img)}" alt="" loading="lazy" onerror="this.remove()">`:esc((t.symbol||t.name||"?").charAt(0).toUpperCase())}</span>
