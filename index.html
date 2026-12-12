@@ -388,7 +388,84 @@ section{padding:48px 0}
 }
 
 </style>
-</head>
+<style>
+/* mobile-compact-final-20261212c: locked px scale <=900px, desktop untouched */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:900px){
+ html{font-size:14px!important;-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+ body{font-size:13.5px!important;line-height:1.45!important;overflow-x:clip!important}
+ .wrap{padding-left:14px!important;padding-right:14px!important;max-width:100%!important}
+ header{padding-top:6px!important;padding-bottom:6px!important;margin-bottom:8px!important}
+ header nav a,nav a,.nav-links a{font-size:12.5px!important;padding:6px 9px!important;min-height:34px!important}
+ .logo{font-size:16px!important}.logo-mark{width:26px!important;height:26px!important;font-size:13px!important;border-radius:8px!important}
+ h1{font-size:24px!important;line-height:1.08!important;margin:8px 0 6px!important;letter-spacing:-.02em!important}
+ h2{font-size:20px!important;line-height:1.15!important;margin:0 0 8px!important}
+ h3{font-size:14px!important;margin:0 0 6px!important}
+ section{padding:20px 0!important}
+ .card{padding:12px!important;border-radius:14px!important}
+ .sub,.lead,.muted{font-size:13.5px!important;line-height:1.45!important}
+ .label,.eyebrow{font-size:10.5px!important;letter-spacing:.07em!important}
+ .eyebrow{padding:5px 9px!important}
+ input,select,button{font-size:13.5px!important}
+ .pill{padding:3px 7px!important;font-size:10.5px!important}
+ .chip{font-size:11.5px!important;padding:5px 9px!important}
+ footer{font-size:12px!important;padding:16px 0 24px!important;line-height:1.55!important}
+ img,table{max-width:100%!important}
+ .features,.steps,.latest-grid{gap:10px!important}
+ .feature,.step,.launch,.tok{padding:12px!important;border-radius:14px!important}
+ .feature p,.step p,.launch p,.tok p{font-size:13px!important;line-height:1.45!important}
+ .icon{width:36px!important;height:36px!important;margin-bottom:8px!important}
+ .cta{padding:18px 14px!important;border-radius:16px!important}
+ .cta h2{font-size:20px!important}
+ .skel-row{height:44px!important;margin:8px 0!important}
+}
+
+@media(max-width:900px){
+ .hero{padding:14px 0 10px!important}
+ .hero-grid{gap:14px!important}
+ h1{font-size:28px!important;margin:10px 0 6px!important}
+ .lead{font-size:13.5px!important;margin:0!important}
+ .addr-search{margin-top:12px!important}
+ .addr-search input{min-height:44px!important;font-size:14px!important;padding:0 12px!important;min-width:0!important}
+ .addr-search button{min-height:44px!important;padding:0 15px!important;font-size:13.5px!important}
+ .addr-hint{font-size:12px!important;margin-top:6px!important}
+ .hero-actions{margin-top:12px!important;gap:8px!important}
+ .hero-actions a{min-height:38px!important;padding:8px 14px!important;font-size:13px!important}
+ .stats{margin-top:12px!important;max-width:100%!important}
+ .stat{padding:8px!important}
+ .stat b{font-size:16px!important}
+ .stat span{font-size:10.5px!important;line-height:1.3!important}
+ .profile{padding:12px!important;border-radius:16px!important}
+ .avatar{width:38px!important;height:38px!important;font-size:16px!important;border-radius:11px!important}
+ .handle{font-size:15px!important}
+ .profile .sub{font-size:12px!important}
+ .score{font-size:30px!important;line-height:1!important}
+ .score small{font-size:13px!important}
+ .meta-grid{gap:8px!important;margin-top:10px!important}
+ .meta{padding:8px!important}
+ .meta span{font-size:10.5px!important}
+ .meta b{font-size:13.5px!important}
+ .caveat{padding:12px!important;margin-top:14px!important}
+ .caveat p{font-size:12.5px!important;line-height:1.5!important}
+ .thead{display:none!important}
+ .table-card{padding:6px 8px!important}
+ #rows{display:grid!important;gap:6px!important}
+ .row{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto!important;grid-template-areas:"rank creator status" "rank score score" "rank vol mcap"!important;column-gap:8px!important;row-gap:3px!important;align-items:center!important;padding:10px 12px!important;border-radius:12px!important;font-size:13px!important}
+ .row .rank{grid-area:rank!important;font-size:12px!important}
+ .row .creator{grid-area:creator!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:14px!important}
+ .row .creator small{font-size:11px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+ .row .addr-col,.row .launches,.row .holders{display:none!important}
+ .row .scorecell{grid-area:score!important;gap:8px!important}
+ .row .scorecell b{font-size:15px!important;min-width:24px!important}
+ .row .mini{height:5px!important;min-width:40px!important}
+ .row .vol{grid-area:vol!important;font-size:12.5px!important;font-variant-numeric:tabular-nums!important}
+ .row .vol::before{content:"Vol ";color:var(--muted2);font-size:11px}
+ .row .mcap{grid-area:mcap!important;font-size:12.5px!important;text-align:right!important;font-variant-numeric:tabular-nums!important}
+ .row .mcap::before{content:"Mcap ";color:var(--muted2);font-size:11px}
+ .row .statuscell{grid-area:status!important}
+ .controls .hint,.footnote{font-size:12px!important;line-height:1.5!important}
+}
+</style></head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="#"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav class="nav-links"><a href="leaderboard">Leaderboard</a><a href="latest">Latest launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a><a class="xlink" href="https://x.com/mugentclank" target="_blank" rel="noopener" aria-label="MugentClank on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@mugentclank</span></a></nav></div></header>
 
