@@ -498,6 +498,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .srcuser{max-width:70px;font-size:9px!important}
 }
 </style>
+<style id="mc-latest-time-v5">
+/* mc-latest-time-v5: short relative time; source badge confined to its own column, sub-line ellipsizes instead of spilling under the badge */
+.fmain{overflow:hidden!important;min-width:0!important}
+.fname{max-width:100%;overflow:hidden}
+.fsub{display:block!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fnums>div{min-width:0;overflow:hidden}
+.fsrc{min-width:0;overflow:hidden;text-align:right}
+.srcbadge{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.srcuser{max-width:100%!important}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="homebtn" href="./" aria-label="Home" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Home</a><a href="leaderboard">Creator Rankings</a><a href="latest" class=active>New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>New Clanker <span>launches.</span></h1>
@@ -516,7 +526,7 @@ const API="https://raspy-term-16e0.mugentclank.workers.dev/api/leaderboard";
 const fmt=n=>n==null||isNaN(n)?"—":n<=0?"$0.00":n>=1e6?"$"+(n/1e6).toFixed(2)+"M":n>=1e3?"$"+(n/1e3).toFixed(2)+"K":"$"+Number(n).toFixed(2);
 const short=a=>a?a.slice(0,6)+"…"+a.slice(-4):"—";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ago=iso=>{if(!iso)return"—";const s=Math.max(0,(Date.now()-new Date(iso))/1e3);return s<90?"just now":s<3600?Math.round(s/60)+"m ago":s<86400?Math.round(s/3600)+"h ago":Math.round(s/86400)+"d ago"};
+const ago=iso=>{if(!iso)return"—";const s=Math.max(0,(Date.now()-new Date(iso))/1e3);return s<60?"now":s<3600?Math.max(1,Math.round(s/60))+"m":s<86400?Math.max(1,Math.round(s/3600))+"h":Math.max(1,Math.round(s/86400))+"d"};
 async function fetchLb(){
   const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),15000);
   try{const r=await fetch(API+"?t="+Date.now(),{cache:"no-store",signal:ctrl.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json();}
@@ -552,7 +562,7 @@ function renderFeed(){
     const src=t.launchSource||"—";
     const srcCls="src-"+String(src).toLowerCase().replace(/[^a-z]/g,"");
     const srcHtml=`<div class="fsrc"><span>By</span><span class="srcbadge ${srcCls}">via ${esc(src)}</span>${t.launchSourceUser?`<span class="srcuser">${esc(t.launchSourceUser)}</span>`:""}</div>`;
-    const subBits=[t.creator?`by <span class="mono">${short(t.creator)}</span>`:"",`launched ${ago(t.createdAt)}`,launches?launches+(launches===1?" launch":" launches"):""].filter(Boolean).join(" · ");
+    const subBits=[t.creator?`by <span class="mono">${short(t.creator)}</span>`:"",ago(t.createdAt),launches?launches+(launches===1?" launch":" launches"):""].filter(Boolean).join(" · ");
     return `<a class="frow" href="analyze?address=${esc(t.token)}">
     <span class="fava">${t.img?`<img src="${esc(t.img)}" alt="" loading="lazy" onerror="this.remove()">`:esc((t.symbol||t.name||"?").charAt(0).toUpperCase())}</span>
     <span class="fmain"><span class="fname">${esc(t.name||t.symbol)} <span class="sym">$${esc(t.symbol)}</span>${t.verified?'<span class="vbadge">✓ Verified</span>':""}</span>

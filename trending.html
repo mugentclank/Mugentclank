@@ -400,7 +400,7 @@ const API="https://raspy-term-16e0.mugentclank.workers.dev/api/leaderboard";
 const fmt=n=>n==null||isNaN(n)?"—":n<=0?"$0.00":n>=1e6?"$"+(n/1e6).toFixed(2)+"M":n>=1e3?"$"+(n/1e3).toFixed(2)+"K":"$"+Number(n).toFixed(2);
 const short=a=>a?a.slice(0,6)+"…"+a.slice(-4):"—";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ago=iso=>{if(!iso)return"—";const s=Math.max(0,(Date.now()-new Date(iso))/1e3);return s<90?"just now":s<3600?Math.round(s/60)+"m ago":s<86400?Math.round(s/3600)+"h ago":Math.round(s/86400)+"d ago"};
+const ago=iso=>{if(!iso)return"—";const s=Math.max(0,(Date.now()-new Date(iso))/1e3);return s<60?"now":s<3600?Math.max(1,Math.round(s/60))+"m":s<86400?Math.max(1,Math.round(s/3600))+"h":Math.max(1,Math.round(s/86400))+"d"};
 async function fetchLb(){
   const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),15000);
   try{const r=await fetch(API+"?t="+Date.now(),{cache:"no-store",signal:ctrl.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json();}
