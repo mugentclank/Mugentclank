@@ -374,6 +374,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  tbody tr:first-child td{padding-top:14px!important}
 }
 </style>
+<style id="mc-coin-logo-v9">
+/* mc-coin-logo-v9 2026-12-13: real best-token coin logo, initial fallback underneath */
+.mc-ava,.pava{position:relative!important;overflow:hidden!important}
+.mc-ava img,.pava img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit!important;display:block!important}
+.pod .pava{width:40px!important;height:40px!important}
+.avatar{position:relative!important;overflow:hidden!important;width:40px!important;height:40px!important}
+.avatar img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit!important;display:block!important}
+.toklogo{width:28px;height:28px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px;background:#16223d}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span>Clank</span></a><nav><a class="homebtn" href="./" aria-label="Home" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Home</a><a href="leaderboard">Creator Rankings</a><a href="latest">New Launches</a><a href="analyze" class="active">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Know your <span>clanker.</span></h1>
@@ -416,7 +425,7 @@ function creatorCard(c,title){
 }
 function tokenTable(tokens,title){
  if(!tokens||!tokens.length)return"";
- const rows=tokens.map(t=>`<tr class="clickable" data-a="${t.token}"><td><b>$${esc(t.symbol)}</b><br><span style="color:#9aa6c2">${esc((t.name||"").slice(0,26))}</span></td><td>${fmt(t.marketCap)}</td><td>${fmt(t.vol24h)}</td><td>${t.holders==null?"—":t.holders.toLocaleString("en-US")}</td><td>${date(t.createdAt)}</td></tr>`).join("");
+ const rows=tokens.map(t=>`<tr class="clickable" data-a="${t.token}"><td>${t.img?`<img class="toklogo" src="${esc(t.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}<b>$${esc(t.symbol)}</b><br><span style="color:#9aa6c2">${esc((t.name||"").slice(0,26))}</span></td><td>${fmt(t.marketCap)}</td><td>${fmt(t.vol24h)}</td><td>${t.holders==null?"—":t.holders.toLocaleString("en-US")}</td><td>${date(t.createdAt)}</td></tr>`).join("");
  return `<div class="card"><h3>${title}</h3><table><thead><tr><th>Token</th><th>Mcap</th><th>Vol 24h</th><th>Holders</th><th>Launched</th></tr></thead><tbody>${rows}</tbody></table><div class="hint" style="margin-top:10px">Tap a token to analyze it.</div></div>`;
 }
 async function analyze(a){

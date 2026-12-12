@@ -694,6 +694,15 @@ tbody tr:first-child td{padding-top:14px!important}
 .card td.creator a{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .card td.creator small{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 </style>
+<style id="mc-coin-logo-v9">
+/* mc-coin-logo-v9 2026-12-13: real best-token coin logo, initial fallback underneath */
+.mc-ava,.pava{position:relative!important;overflow:hidden!important}
+.mc-ava img,.pava img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit!important;display:block!important}
+.pod .pava{width:40px!important;height:40px!important}
+.avatar{position:relative!important;overflow:hidden!important;width:40px!important;height:40px!important}
+.avatar img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit!important;display:block!important}
+.toklogo{width:28px;height:28px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px;background:#16223d}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="homebtn" href="./" aria-label="Home" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Home</a><a href="leaderboard" class=active>Creator Rankings</a><a href="latest">New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Creator <span>Rankings.</span></h1>
@@ -737,7 +746,7 @@ function renderPodium(top){
     const name=cname(c);
     return `<a class="pod p${i+1}" href="analyze?address=${c.address}">
       <span class="prank">#${i+1}</span>
-      <span class="pava">${esc((name||"?").replace(/^@/,"").charAt(0).toUpperCase())}</span>
+      <span class="pava">${esc((name||"?").replace(/^@/,"").charAt(0).toUpperCase())}${c.bestTokenImage?`<img src="${esc(c.bestTokenImage)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span>
       <div class="pname">${esc(name)}</div>
       <div class="pbest">${short(c.address)}${c.bestSymbol?" · best: $"+esc(c.bestSymbol):""} · ${c.launches} launch${c.launches===1?"":"es"}</div>
       <div class="pscore"><b>${c.score}</b><span>/ 100 Trust Score</span></div>
@@ -765,7 +774,7 @@ function render(){
   $("rows").innerHTML=list.map((c,i)=>{
       const name=cname(c); const r=offset+i+1;
       return `<tr><td class="rank${r<=3?" top"+r:""}">${String(r).padStart(2,"0")}</td>
-      <td class="creator"><span class="cwrap"><span class="mc-ava" aria-hidden="true">${esc((name||"?").replace(/^@/,"").charAt(0).toUpperCase())}</span><span class="cmeta"><a href="analyze?address=${c.address}">${esc(name)}</a><small>${short(c.address)}${c.bestSymbol?" · best: $"+esc(c.bestSymbol):""}</small></span></span></td>
+      <td class="creator"><span class="cwrap"><span class="mc-ava" aria-hidden="true">${esc((name||"?").replace(/^@/,"").charAt(0).toUpperCase())}${c.bestTokenImage?`<img src="${esc(c.bestTokenImage)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span><span class="cmeta"><a href="analyze?address=${c.address}">${esc(name)}</a><small>${short(c.address)}${c.bestSymbol?" · best: $"+esc(c.bestSymbol):""}</small></span></span></td>
       <td class="addr">${short(c.address)}</td>
       <td class="score"><div class="scorecell"><b>${c.score}</b><div class="mini"><i style="width:${c.score}%"></i></div><span>/100</span></div></td>
       <td class="launches">${c.launches}</td><td class="vol">${fmt(c.vol24h)}</td>

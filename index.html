@@ -639,6 +639,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   grid-template-areas:"rank creator status" "rank score score" "rank vol mcap"!important}
 }
 </style>
+<style id="mc-coin-logo-v9">
+/* mc-coin-logo-v9 2026-12-13: real best-token coin logo, initial fallback underneath */
+.mc-ava,.pava{position:relative!important;overflow:hidden!important}
+.mc-ava img,.pava img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit!important;display:block!important}
+.pod .pava{width:40px!important;height:40px!important}
+.avatar{position:relative!important;overflow:hidden!important;width:40px!important;height:40px!important}
+.avatar img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit!important;display:block!important}
+.toklogo{width:28px;height:28px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px;background:#16223d}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav class="nav-links"><a class="homebtn" href="./" aria-label="Home" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Home</a><a href="leaderboard">Creator Rankings</a><a href="latest">New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></div></header>
@@ -758,7 +767,7 @@ function render(list){
     var name = nameOf(c);
     var nameHtml = c.bestToken ? '<a href="https://www.clanker.world/clanker/'+esc(c.bestToken)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+esc(name)+'</a>' : esc(name);
     var small = c.bestSymbol ? esc(shortAddr(c.address))+' · best: $'+esc(c.bestSymbol) : esc(shortAddr(c.address));
-    var creatorHtml = '<div class="creator"><span class="cwrap"><span class="mc-ava" aria-hidden="true">'+esc((name||'?').replace(/^@/,'').charAt(0).toUpperCase())+'</span><span class="cmeta">'+nameHtml+'<small>'+small+'</small></span></span></div>';
+    var creatorHtml = '<div class="creator"><span class="cwrap"><span class="mc-ava" aria-hidden="true">'+esc((name||'?').replace(/^@/,'').charAt(0).toUpperCase())+(c.bestTokenImage?'<img src="'+esc(c.bestTokenImage)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="cmeta">'+nameHtml+'<small>'+small+'</small></span></span></div>';
     return '<div class="row" onclick="rowTap('+i+',\''+esc(c.address)+'\')"><div class="rank">'+String(i+1).padStart(2,'0')+'</div>'+creatorHtml+'<div class="addr-col" style="font-family:JetBrains Mono,monospace;font-size:13px;color:var(--muted)">'+esc(shortAddr(c.address))+'</div><div class="scorecell"><b>'+c.score+'</b><div class="mini"><i style="width:'+c.score+'%"></i></div><span style="color:var(--muted2);font-size:12px">/100</span></div><div class="launches" style="color:var(--muted)">'+launch+'</div><div class="vol" style="color:var(--muted)">'+(c.volText || fmtMoney(c.vol24h))+'</div><div class="mcap" style="color:var(--muted)">'+(c.bestMcap ? fmtMoney(c.bestMcap) : '—')+'</div><div class="holders" style="color:var(--muted)">'+(c.holders ? Number(c.holders).toLocaleString('en-US') : '—')+'</div><div class="statuscell">'+pill(c.status)+'</div></div>'+detailHtml(c, i);
   }).join('');
   emptyEl.style.display = list.length ? 'none' : 'block';
@@ -767,7 +776,7 @@ function render(list){
 function renderFeatured(c){
   if(!c) return;
   var name = nameOf(c);
-  document.getElementById('fAvatar').textContent = (name.replace('@','').charAt(0) || '?').toUpperCase();
+  document.getElementById('fAvatar').innerHTML = esc((name.replace('@','').charAt(0) || '?').toUpperCase()) + (c.bestTokenImage ? '<img src="'+esc(c.bestTokenImage)+'" alt="" loading="lazy" onerror="this.remove()">' : '');
   document.getElementById('fHandle').textContent = name;
   document.getElementById('fSub').textContent = c.bestToken ? shortAddr(c.address)+' · best $'+c.bestSymbol+' · '+(c.launches===1?'1 launch':c.launches+' launches') : shortAddr(c.address);
   var p = document.getElementById('fPill');
