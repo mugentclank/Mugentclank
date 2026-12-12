@@ -627,6 +627,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .cwrap{gap:9px}
 }
 </style>
+<style id="mc-home-table-v2">
+/* mc-home-table-v2 2026-12-12: Top 10 grid columns can never overlap */
+.thead,.row{grid-template-columns:48px minmax(0,1.35fr) minmax(0,.6fr) minmax(0,.9fr) minmax(0,.5fr) minmax(0,.6fr) minmax(0,.7fr) minmax(0,.55fr) minmax(0,.6fr)!important}
+.thead>div,.row>*{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.row .scorecell{min-width:0!important}
+.row .scorecell .mini{min-width:0!important;flex:1 1 auto!important}
+@media(max-width:900px){
+ .thead{display:none!important}
+ .row{grid-template-columns:26px minmax(0,1fr) auto!important;
+  grid-template-areas:"rank creator status" "rank score score" "rank vol mcap"!important}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="#"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav class="nav-links"><a href="leaderboard">Creator Rankings</a><a href="latest">New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a><a class="xlink" href="https://x.com/mugentclank" target="_blank" rel="noopener" aria-label="MugentClank on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@mugentclank</span></a></nav></div></header>

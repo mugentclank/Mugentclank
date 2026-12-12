@@ -561,6 +561,49 @@ tbody tr:first-child td{padding-top:14px!important}
 @media(min-width:901px){.tablewrap{overflow:visible!important}}
 @media(max-width:900px){.tablewrap{overflow:visible!important}tbody tr:first-child{margin-top:2px}}
 </style>
+<style id="mc-rankings-table-v2">
+/* mc-rankings-table-v2 2026-12-12: Trust Score column overlapped creator name
+   at 641-900px (table compressed, list layout only existed <=640px).
+   Now: list layout <=900px; table >900px scrolls horizontally, never overlaps. */
+.scorecell{min-width:0!important}
+.scorecell .mini{min-width:0!important;flex:1 1 auto!important}
+@media(min-width:901px){
+ .tablewrap{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch}
+ table{min-width:880px!important;max-width:none!important;width:100%!important}
+ thead th,tbody td{overflow:hidden!important}
+ thead th{text-overflow:ellipsis!important}
+}
+@media(max-width:900px){
+ .tablewrap{overflow:visible!important}
+ table,tbody{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important}
+ thead,colgroup{display:none!important}
+ tbody tr{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto auto!important;
+  grid-template-areas:"rank creator score status" "rank vol mcap holders"!important;
+  column-gap:8px!important;row-gap:2px!important;align-items:center!important;
+  padding:10px 12px!important;border-bottom:1px solid rgba(255,255,255,.06)!important}
+ tbody td{display:block!important;padding:0!important;border:0!important;font-size:12.5px!important;
+  white-space:nowrap!important;overflow:hidden!important;font-variant-numeric:tabular-nums!important}
+ td.rank{grid-area:rank!important;font-size:12px!important;color:#6f7b98!important}
+ td.creator{grid-area:creator!important;min-width:0!important;overflow:hidden!important}
+ td.creator a{display:block!important;font-size:14px!important;font-weight:700!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+ td.creator small{display:block!important;font-size:11px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+ td.addr{display:none!important}
+ tbody td:nth-child(4){grid-area:score!important}
+ tbody td:nth-child(5){display:none!important}
+ tbody td:nth-child(6){grid-area:vol!important;color:#9aa6c2!important}
+ tbody td:nth-child(6)::before{content:"Vol ";color:#6f7b98;font-size:11px}
+ tbody td:nth-child(7){grid-area:mcap!important;color:#9aa6c2!important;text-align:right!important}
+ tbody td:nth-child(7)::before{content:"Mcap ";color:#6f7b98;font-size:11px}
+ tbody td:nth-child(8){grid-area:holders!important;color:#9aa6c2!important;text-align:right!important}
+ tbody td:nth-child(8)::after{content:" holders";color:#6f7b98;font-size:11px}
+ tbody td:nth-child(9){grid-area:status!important}
+ .scorecell{gap:2px!important;justify-content:flex-end!important}
+ .scorecell b{font-size:15px!important;min-width:0!important}
+ .scorecell .mini{display:none!important}
+ .scorecell span{font-size:11px!important;color:#6f7b98!important}
+ .pill{padding:3px 7px!important;font-size:10.5px!important}
+}
+</style>
 </head><body><div class="wrap">
 <header><a class="logo" href="./"><span class="logo-mark">M</span>Mugent<span style="margin-left:-10px">Clank</span></a><nav><a class="backbtn" href="./" aria-label="Back to MugentClank home">&#8592; Back</a><a href="leaderboard" class=active>Creator Rankings</a><a href="latest">New Launches</a><a href="analyze">Analyze</a><a href="trending">Trending</a><a href="how-it-works">How it works</a></nav></header>
 <h1>Creator <span>Rankings.</span></h1>
